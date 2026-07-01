@@ -1,0 +1,47 @@
+<!-- components/wheel-modal/index.wxml -->
+<view class="wheel-mask" wx:if="{{visible}}" catchtouchmove="preventMove">
+  <view class="wheel-container">
+    <view class="wheel-header">
+      <text class="wheel-title">⚠️ 缺卡惩罚</text>
+      <text class="wheel-subtitle">{{missDate}} 未完成「{{habitName}}」</text>
+    </view>
+
+    <!-- 空数据：任务库为空时的提示 -->
+    <view class="empty-body" wx:if="{{isEmpty}}">
+      <text class="empty-emoji">📭</text>
+      <text class="empty-title">暂无惩罚任务</text>
+      <text class="empty-hint">该小组还未设置大冒险任务库</text>
+      <text class="empty-hint">请先进入小组设置添加任务</text>
+      <view class="confirm-btn" bindtap="onCloseEmpty">
+        <text>我知道了</text>
+      </view>
+    </view>
+
+    <!-- 旋转区域：未旋转时显示 -->
+    <view class="wheel-body" wx:if="{{!isEmpty && !resultVisible}}">
+      <view class="wheel-wrapper">
+        <canvas type="2d" id="wheelCanvas" class="wheel-canvas" style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"></canvas>
+        <view class="wheel-pointer">▲</view>
+      </view>
+      <view class="wheel-info">
+        <text class="info-text">共 {{normalizedTasks.length}} 项任务</text>
+      </view>
+      <view class="spin-btn {{isSpinning ? 'disabled' : ''}}" bindtap="onSpin">
+        <text>{{isSpinning ? '旋转中...' : '点击开始转转盘'}}</text>
+      </view>
+    </view>
+
+    <!-- 结果区域：旋转完成后显示 -->
+    <view class="result-body fade-in" wx:if="{{!isEmpty && resultVisible}}">
+      <text class="result-emoji">🎉</text>
+      <text class="result-title">抽中惩罚！</text>
+      <view class="result-card">
+        <text class="result-text">{{punishResult}}</text>
+      </view>
+      <text class="result-hint">请在3天内完成并提交证明</text>
+      <view class="confirm-btn" bindtap="onConfirm">
+        <text>我知道了</text>
+      </view>
+    </view>
+  </view>
+</view>

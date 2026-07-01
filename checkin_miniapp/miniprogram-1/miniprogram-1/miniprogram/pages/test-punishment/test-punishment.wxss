@@ -1,0 +1,142 @@
+/* pages/test-punishment/test-punishment.wxss */
+.page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 48rpx;
+  background: #f5f7fa;
+  box-sizing: border-box;
+}
+
+.tip-card {
+  background: linear-gradient(135deg, #eef2ff, #fdf4ff);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.tip-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #4338ca;
+}
+
+.tip-desc {
+  font-size: 24rpx;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.tip-btn {
+  margin-top: 8rpx;
+  padding: 16rpx 20rpx;
+  background: white;
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #4f46e5;
+  font-weight: 600;
+  box-shadow: 0 2rpx 6rpx rgba(99, 102, 241, 0.1);
+}
+
+.loading, .empty {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.empty-hint {
+  font-size: 22rpx;
+  color: #d97706;
+}
+
+.group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.group-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.group-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2937;
+  display: block;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-meta {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 8rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  font-size: 22rpx;
+  border-radius: 20rpx;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.tag-active {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.member-count {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.task-count {
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+.group-action {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+}
+
+.simulate-btn {
+  padding: 14rpx 24rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  border-radius: 40rpx;
+  line-height: 1.2;
+  box-shadow: 0 4rpx 12rpx rgba(239, 68, 68, 0.25);
+}
+
+.simulate-btn.disabled {
+  background: #d1d5db;
+  color: white;
+  box-shadow: none;
+}

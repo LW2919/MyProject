@@ -1,0 +1,67 @@
+<!-- pages/test-punishment/test-punishment.wxml -->
+<view class="page">
+  <!-- 顶部说明 -->
+  <view class="tip-card">
+    <text class="tip-title">🧪 惩罚测试页</text>
+    <text class="tip-desc">点击小组旁的【模拟缺勤】按钮，将直接触发该小组的大冒险惩罚逻辑（跳过真实打卡/时间检查）。</text>
+    <view class="tip-btn" bindtap="onGoMyPunishments">
+      <text>📋 查看我已生成的惩罚记录</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载小组中...</text>
+  </view>
+
+  <!-- 错误信息 -->
+  <view wx:elif="{{errorMsg}}" class="empty">
+    <text>⚠️ {{errorMsg}}</text>
+    <text class="empty-hint">请确认云函数 getMyGroups 已正确部署，可下拉刷新重试</text>
+  </view>
+
+  <!-- 小组列表 -->
+  <view wx:elif="{{groups.length === 0}}" class="empty">
+    <text>你还没有加入任何小组</text>
+  </view>
+
+  <view wx:else class="group-list">
+    <view class="group-item" wx:for="{{groups}}" wx:key="groupId">
+      <view class="group-info">
+        <text class="group-name">{{item.name}}</text>
+        <view class="group-meta">
+          <text class="tag {{item.punishMode === 'dare' ? 'tag-active' : ''}}">
+            {{item.modeText}}
+          </text>
+          <text class="member-count">{{item.memberCount}} 人</text>
+        </view>
+        <view class="task-count" wx:if="{{item.punishMode === 'dare'}}">
+          任务库：{{item.adventureList.length}} 项任务（原始值：{{item.rawPunishMode}}）
+        </view>
+        <view class="task-count" wx:else>
+          非大冒险模式（原始值：{{item.rawPunishMode}}）- 无法触发轮盘
+        </view>
+      </view>
+      <view class="group-action">
+        <button
+          class="simulate-btn {{item.punishMode === 'dare' ? '' : 'disabled'}}"
+          bindtap="onSimulateMiss"
+          data-group-id="{{item.groupId}}">
+          {{item.punishMode === 'dare' ? '🎲 模拟缺勤' : '不可用'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 轮盘组件（与首页 pages/index/index.wxml 完全一致） -->
+<wheel-modal
+  visible="{{showWheel}}"
+  missDate="{{wheelMissDate}}"
+  habitName="{{wheelHabitName}}"
+  habitId="{{wheelHabitId}}"
+  groupId="{{wheelGroupId}}"
+  adventureList="{{wheelAdventureList}}"
+  bind:complete="onWheelComplete"
+  bind:close="onWheelClose"
+/>

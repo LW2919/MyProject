@@ -1,0 +1,122 @@
+<!-- pages/edit-profile/edit-profile.wxml -->
+<!-- 编辑资料页 - 美化版 -->
+
+<view class="page">
+
+  <!-- 1. 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="onBack">
+      <text class="nav-arrow">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">编辑资料</text>
+    </view>
+    <view class="nav-right" bindtap="onSave">
+      <text class="nav-save {{hasChanged ? 'save-active' : 'save-disabled'}}">保存</text>
+    </view>
+  </view>
+
+  <!-- 2. 头像区域 -->
+  <view class="avatar-section">
+    <!-- 头像 -->
+    <view class="avatar-wrap">
+      <image
+        class="avatar-img"
+        src="{{userProfile.avatarUrl || ''}}"
+        mode="aspectFill"
+        wx:if="{{userProfile.avatarUrl}}"
+      />
+      <view class="avatar-default" wx:else>
+        <text class="avatar-default-text">{{userProfile.nickname ? userProfile.nickname[0] : '我'}}</text>
+      </view>
+    </view>
+    <!-- 更换头像按钮 -->
+    <view class="change-avatar-btn" bindtap="onChangeAvatar">
+      <text class="change-avatar-text">📷 更换头像</text>
+    </view>
+  </view>
+
+  <!-- 3. 表单卡片 -->
+  <view class="form-card">
+
+    <!-- 昵称 -->
+    <view class="form-section">
+      <view class="form-item">
+        <text class="form-label">昵称</text>
+        <view class="form-input-wrap">
+          <input
+            class="form-input"
+            type="text"
+            maxlength="{{nicknameMax}}"
+            placeholder="请输入昵称"
+            value="{{userProfile.nickname}}"
+            bindinput="onNicknameInput"
+          />
+        </view>
+        <text class="form-counter">{{nicknameLength}}/{{nicknameMax}}</text>
+      </view>
+
+      <!-- 个人简介 -->
+      <view class="form-item form-item-textarea">
+        <text class="form-label">个人简介</text>
+        <view class="form-textarea-wrap">
+          <textarea
+            class="form-textarea"
+            maxlength="{{bioMax}}"
+            placeholder="介绍一下自己吧~"
+            value="{{userProfile.bio}}"
+            bindinput="onBioInput"
+            auto-height="{{true}}"
+          />
+        </view>
+        <text class="form-counter">{{bioLength}}/{{bioMax}}</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 4. 表单卡片 - 其他信息 -->
+  <view class="form-card">
+
+    <view class="form-section">
+      <!-- 性别 -->
+      <view class="form-item form-item-picker">
+        <text class="form-label">性别</text>
+        <picker
+          class="form-picker"
+          range="{{genderOptions}}"
+          value="{{genderIndex}}"
+          bindchange="onGenderChange"
+        >
+          <view class="picker-display">
+            <text class="picker-text">{{userProfile.gender}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 生日 -->
+      <view class="form-item form-item-picker form-item-last">
+        <text class="form-label">生日</text>
+        <picker
+          class="form-picker"
+          mode="date"
+          value="{{userProfile.birthday}}"
+          start="1950-01-01"
+          end="2025-12-31"
+          bindchange="onBirthdayChange"
+        >
+          <view class="picker-display">
+            <text class="picker-text">{{userProfile.birthday}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="bottom-safe"></view>
+
+</view>

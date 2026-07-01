@@ -1,0 +1,9 @@
+{
+  "triggers": [
+    {
+      "name": "dailySettlementTrigger",
+      "type": "timer",
+      "config": "0 30 0 * * * *"
+    }
+  ]
+}

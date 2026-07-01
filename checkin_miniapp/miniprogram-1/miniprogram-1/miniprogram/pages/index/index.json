@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "共振之树",
+  "usingComponents": {
+    "checkin-popup": "/components/checkin-popup/index",
+    "wheel-modal": "/components/wheel-modal/index"
+  },
+  "enablePullDownRefresh": false
+}

@@ -1,0 +1,8 @@
+{
+  "name": "reviewPunishment",
+  "version": "1.0.0",
+  "description": "审核惩罚证明（通过/拒绝）",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

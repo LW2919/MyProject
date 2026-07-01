@@ -1,0 +1,190 @@
+<!-- pages/punish-list/index.wxml -->
+<!-- 我的惩罚列表页 -->
+<view class="page">
+
+<!-- 顶部导航栏 -->
+<view class="nav-bar">
+  <view class="nav-back" bindtap="goBack">←</view>
+  <text class="nav-title">我的惩罚</text>
+  <view class="nav-placeholder"></view>
+</view>
+
+<!-- Tab 切换 -->
+<view class="tab-bar">
+  <view class="tab-item {{activeTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+    <text>待完成</text>
+  </view>
+  <view class="tab-item {{activeTab === 'submitted' ? 'active' : ''}}" bindtap="switchTab" data-tab="submitted">
+    <text>待审核</text>
+  </view>
+  <view class="tab-item {{activeTab === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-tab="completed">
+    <text>已完成</text>
+  </view>
+</view>
+
+<!-- 列表区域 -->
+<view class="punish-list" wx:if="{{!loading}}">
+  <block wx:for="{{punishmentList}}" wx:key="id">
+    <!-- 根据当前 Tab 过滤显示 -->
+    <view class="punish-card"
+      wx:if="{{(activeTab === 'pending' && (item.status === 'pending' || item.status === 'rejected')) || (activeTab === 'submitted' && item.status === 'submitted') || (activeTab === 'completed' && (item.status === 'approved' || item.status === 'expired'))}}">
+
+      <!-- 卡片头部 -->
+      <view class="card-header">
+        <view class="card-header-left">
+          <text class="punish-icon">⚠️</text>
+          <text class="punish-content">{{item.content}}</text>
+        </view>
+        <view class="status-tag {{item.statusClass}}">
+          <text>{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <!-- 卡片信息 -->
+      <view class="card-info">
+        <text class="info-item">📅 缺卡日期：{{item.missDate}}</text>
+        <text class="info-item" wx:if="{{item.remainText}}">⏰ {{item.remainText}}</text>
+      </view>
+
+      <!-- 被驳回时显示理由 -->
+      <view class="reject-reason" wx:if="{{item.status === 'rejected' && item.rejectReason}}">
+        <text class="reject-label">驳回理由：</text>
+        <text class="reject-text">{{item.rejectReason}}</text>
+      </view>
+
+      <!-- 已提交的证明图片缩略 -->
+      <view class="proof-preview" wx:if="{{item.proofImages.length > 0}}">
+        <block wx:for="{{item.proofImages}}" wx:for-item="img" wx:key="*this">
+          <image class="proof-thumb" src="{{img}}" mode="aspectFill" bindtap="previewDetailImage" data-url="{{img}}"/>
+        </block>
+        <text class="proof-desc" wx:if="{{item.proofText}}">{{item.proofText}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="card-actions">
+        <!-- 待完成状态：显示提交证明按钮 -->
+        <button class="btn-submit" wx:if="{{item.status === 'pending' || item.status === 'rejected'}}"
+          bindtap="openSubmitModal" data-id="{{item.id}}">
+          提交证明
+        </button>
+        <!-- 待审核状态：提示等待 -->
+        <text class="wait-text" wx:if="{{item.status === 'submitted'}}">⏳ 等待队长审核中...</text>
+        <!-- 已完成 -->
+        <text class="done-text" wx:if="{{item.status === 'approved'}}">✅ 已通过审核</text>
+        <!-- 已超时 -->
+        <text class="expired-text" wx:if="{{item.status === 'expired'}}">❌ 已超时未完成</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{punishmentList.length === 0}}">
+    <text class="empty-icon">🎉</text>
+    <text class="empty-text">暂无惩罚记录</text>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-state" wx:if="{{loading}}">
+  <text class="loading-text">加载中...</text>
+</view>
+</view>
+
+<!-- 提交证明弹窗 -->
+<view class="modal-mask" wx:if="{{showSubmitModal}}" bindtap="closeSubmitModal"></view>
+<view class="submit-modal {{showSubmitModal ? 'show' : ''}}">
+<view class="modal-header">
+  <text class="modal-title">提交完成证明</text>
+  <text class="modal-close" bindtap="closeSubmitModal">✕</text>
+</view>
+
+<view class="modal-body">
+  <!-- 图片上传区 -->
+  <view class="upload-section">
+    <text class="upload-label">上传证明图片（最多3张）</text>
+    <view class="upload-grid">
+      <block wx:for="{{proofImages}}" wx:key="*this">
+        <view class="upload-item">
+          <image class="upload-image" src="{{item}}" mode="aspectFill" bindtap="previewProofImage" data-url="{{item}}"/>
+          <view class="upload-remove" catchtap="removeProofImage" data-index="{{index}}">
+            <text>✕</text>
+          </view>
+        </view>
+      </block>
+      <view class="upload-add" wx:if="{{proofImages.length < 3}}" bindtap="chooseProofImage">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文字说明 -->
+  <view class="text-section">
+    <text class="upload-label">补充说明（选填）</text>
+    <textarea
+      class="proof-textarea"
+      placeholder="描述一下你是如何完成惩罚的..."
+      value="{{proofText}}"
+      bindinput="onProofTextInput"
+      maxlength="200"
+    />
+    <text class="text-count">{{proofText.length}}/200</text>
+  </view>
+</view>
+
+<view class="modal-footer">
+  <button class="modal-btn cancel" bindtap="closeSubmitModal">取消</button>
+  <button class="modal-btn confirm" bindtap="submitProof" disabled="{{uploading}}">
+    {{uploading ? '提交中...' : '提交证明'}}
+  </button>
+</view>
+</view>
+
+<!-- 惩罚详情弹窗 -->
+<view class="modal-mask" wx:if="{{showDetailModal}}" bindtap="closeDetail"></view>
+<view class="detail-modal {{showDetailModal ? 'show' : ''}}" wx:if="{{detailPunish}}">
+<view class="modal-header">
+  <text class="modal-title">惩罚详情</text>
+  <text class="modal-close" bindtap="closeDetail">✕</text>
+</view>
+<view class="modal-body">
+  <view class="detail-row">
+    <text class="detail-label">惩罚内容</text>
+    <text class="detail-value">{{detailPunish.content}}</text>
+  </view>
+  <view class="detail-row">
+    <text class="detail-label">缺卡日期</text>
+    <text class="detail-value">{{detailPunish.missDate}}</text>
+  </view>
+  <view class="detail-row">
+    <text class="detail-label">当前状态</text>
+    <view class="status-tag {{detailPunish.statusClass}}">
+      <text>{{detailPunish.statusText}}</text>
+    </view>
+  </view>
+  <view class="detail-row" wx:if="{{detailPunish.remainText}}">
+    <text class="detail-label">剩余时间</text>
+    <text class="detail-value">{{detailPunish.remainText}}</text>
+  </view>
+  <view class="detail-row" wx:if="{{detailPunish.rejectReason}}">
+    <text class="detail-label">驳回理由</text>
+    <text class="detail-value reject">{{detailPunish.rejectReason}}</text>
+  </view>
+  <!-- 证明图片 -->
+  <view class="detail-images" wx:if="{{detailPunish.proofImages.length > 0}}">
+    <text class="detail-label">完成证明</text>
+    <view class="detail-img-grid">
+      <block wx:for="{{detailPunish.proofImages}}" wx:key="*this">
+        <image class="detail-img" src="{{item}}" mode="aspectFill" bindtap="previewDetailImage" data-url="{{item}}"/>
+      </block>
+    </view>
+  </view>
+  <view class="detail-row" wx:if="{{detailPunish.proofText}}">
+    <text class="detail-label">说明</text>
+    <text class="detail-value">{{detailPunish.proofText}}</text>
+  </view>
+</view>
+<view class="modal-footer">
+  <button class="modal-btn confirm" bindtap="closeDetail">关闭</button>
+</view>
+</view>

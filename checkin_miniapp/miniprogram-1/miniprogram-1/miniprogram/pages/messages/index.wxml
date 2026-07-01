@@ -1,0 +1,51 @@
+<!-- pages/messages/messages.wxml -->
+<!-- 消息页 -->
+<view class="page">
+
+<!-- 1. 顶部导航栏 -->
+<view class="nav-bar">
+  <text class="nav-title">消息</text>
+  <view class="nav-right" bindtap="onSetting">
+    <text class="nav-icon">⚙️</text>
+  </view>
+</view>
+
+<!-- 2. 待处理区块 -->
+<view class="section" wx:if="{{pendingList.length > 0}}">
+  <view class="section-header">
+    <text class="section-title">待处理</text>
+    <view class="badge-dot">
+      <text class="badge-num">{{pendingList.length}}</text>
+    </view>
+  </view>
+  <view class="msg-card pending-card" wx:for="{{pendingList}}" wx:key="id">
+    <view class="msg-icon-wrap">
+      <text class="msg-icon">{{item.icon}}</text>
+    </view>
+    <view class="msg-content">
+      <text class="msg-title">{{item.content}}</text>
+      <text class="msg-time">{{item.time}}</text>
+    </view>
+    <view class="msg-action" catchtap="onPendingAction" data-id="{{item.id}}" data-action="{{item.action}}" data-group-id="{{item.groupId}}" data-checkin-id="{{item.checkinId}}" data-supervision-id="{{item.supervisionId}}" data-punishment-id="{{item.punishmentId}}" data-related-id="{{item.relatedId}}">
+      <text class="action-btn">{{item.btnText}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 3. 通知区块 -->
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">通知</text>
+  </view>
+  <view class="msg-card notify-card" wx:for="{{notifyList}}" wx:key="id" bindtap="onNotifyTap" data-id="{{item.id}}">
+    <view class="msg-icon-wrap">
+      <text class="msg-icon">{{item.icon}}</text>
+    </view>
+    <view class="msg-content">
+      <text class="msg-title">{{item.content}}</text>
+      <text class="msg-time">{{item.time}}</text>
+    </view>
+  </view>
+</view>
+
+</view>

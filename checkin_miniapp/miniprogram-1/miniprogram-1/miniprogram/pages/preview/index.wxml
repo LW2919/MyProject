@@ -1,0 +1,175 @@
+<!-- pages/preview/index.wxml -->
+<!-- 小组预览页 -->
+<view class="page">
+
+<!-- 1. 顶部导航栏 -->
+<view class="nav-bar">
+  <view class="nav-left" bindtap="onBack">
+    <text class="nav-back">←</text>
+  </view>
+  <view class="nav-center">
+    <text class="nav-title">{{groupData.name || '小组预览'}}</text>
+  </view>
+  <view class="nav-right" bindtap="onMore">
+    <text class="nav-more">⋮</text>
+  </view>
+</view>
+
+<!-- 2. 大树视觉卡片 -->
+<view class="tree-card-old">
+  <view class="tree-visual">
+    <image class="tree-image" src="{{groupData.treeImage}}" mode="aspectFit"/>
+    <view class="tree-info">
+      <text class="tree-name">{{groupData.treeName || '橡树'}}</text>
+      <text class="tree-stage">{{groupData.treeStatus || '成长中'}}</text>
+    </view>
+  </view>
+  <view class="energy-section">
+    <view class="energy-row">
+      <text class="energy-label">累计能量</text>
+      <text class="energy-value">{{groupData.energy || 0}}</text>
+      <text class="energy-max">/{{groupData.maxEnergy || 2400}}</text>
+    </view>
+    <view class="energy-bar">
+      <view class="energy-progress" style="width: {{groupData.energyPercent || 0}}%;"></view>
+    </view>
+    <text class="energy-hint" wx:if="{{groupData.energy < 2400}}">距离成熟还需 {{2400 - (groupData.energy || 0)}} 点能量</text>
+    <text class="energy-hint mature" wx:else>树木已成熟，可切换新树种</text>
+  </view>
+</view>
+
+<!-- 2.1 树种图片与能量展示卡片 -->
+<view class="tree-card" bindtap="goToTreeGallery">
+  <image class="tree-img" src="{{treeImagePath}}" mode="aspectFit" binderror="onTreeImageError" />
+  <text wx:if="{{treeImageLoadError}}" class="tree-emoji">🌳</text>
+  <view class="tree-info">
+    <view class="tree-name">{{treeName}}</view>
+    <view class="energy-bar">
+      <view class="energy-fill" style="width: {{treeProgress.percent}}%"></view>
+    </view>
+    <view class="energy-text">{{treeProgress.displayText}}</view>
+  </view>
+  <text class="hint">图鉴 ›</text>
+</view>
+
+<!-- 3. 小组信息卡片 -->
+<view class="info-card">
+  <view class="card-title">📋 小组信息</view>
+  <view class="info-list">
+    <!-- 人数 -->
+    <view class="info-item">
+      <text class="info-icon">👥</text>
+      <text class="info-text">{{groupData.memberCount || 0}}/{{groupData.totalMembers || 8}}人</text>
+    </view>
+    <!-- 加入方式 -->
+    <view class="info-item" wx:if="{{groupData.joinType}}">
+      <text class="info-icon">🔓</text>
+      <text class="info-text">{{groupData.joinType}}</text>
+    </view>
+    <!-- 成立天数 -->
+    <view class="info-item" wx:if="{{groupData.days}}">
+      <text class="info-icon">📅</text>
+      <text class="info-text">成立{{groupData.days}}天</text>
+    </view>
+    <!-- 惩罚模式 -->
+    <view class="info-item" wx:if="{{groupData.punishment}}">
+      <text class="info-icon">{{groupData.punishmentIcon || '🎲'}}</text>
+      <text class="info-text">{{groupData.punishment}}</text>
+    </view>
+    <!-- 截止时间 -->
+    <view class="info-item" wx:if="{{groupData.deadline}}">
+      <text class="info-icon">⏰</text>
+      <text class="info-text">今日截止 {{groupData.deadline}}</text>
+    </view>
+    <!-- 枯萎阈值 -->
+    <view class="info-item" wx:if="{{groupData.witherThreshold}}">
+  <text class="info-icon">⚠️</text>
+  <text class="info-text">枯萎阈值：打卡率低于{{groupData.witherThreshold}}%</text>
+</view>
+  </view>
+</view>
+
+<!-- 4. 标签卡片 -->
+<view class="tags-card" wx:if="{{groupData.tags && groupData.tags.length > 0}}">
+  <view class="tags-list">
+    <text wx:for="{{groupData.tags}}" wx:key="index" class="tag">{{item}}</text>
+  </view>
+</view>
+
+<!-- 5. 小组简介卡片 -->
+<view class="intro-card" wx:if="{{groupData.description}}">
+  <view class="card-title">📝 小组简介</view>
+  <text class="intro-text">{{groupData.description}}</text>
+</view>
+
+<!-- 6. 成员预览卡片 -->
+<view class="members-card">
+  <view class="members-header">
+    <text class="members-title">👥 小组成员（{{groupData.memberCount || memberList.length}}人）</text>
+    <text class="members-more" bindtap="onViewAllMembers">查看全部 ></text>
+  </view>
+  <scroll-view scroll-x class="members-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="members-list">
+      <view wx:for="{{memberList}}" wx:key="id" class="member-item">
+        <!-- 头像（显示昵称首字） -->
+        <view class="member-avatar {{item.role === 'trial' ? 'avatar-trial' : ''}}">
+          <text class="avatar-text">{{item.nickname[0] || '?'}}</text>
+          <!-- 组长标识 -->
+          <text class="role-badge" wx:if="{{item.role === 'leader'}}">👑</text>
+          <!-- 考察期标识 -->
+          <text class="role-badge trial-badge" wx:if="{{item.role === 'trial'}}">🔴</text>
+        </view>
+        <!-- 昵称 -->
+        <text class="member-name">{{item.nickname || '未知'}}</text>
+        <!-- 连续打卡 -->
+        <text class="member-streak">🔥{{item.streak || 0}}天</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 7. 小组数据卡片 -->
+<view class="stats-card">
+  <view class="card-title">📈 小组数据</view>
+  <view class="stats-grid">
+    <!-- 近7日打卡率 -->
+    <view class="stat-item">
+      <view class="stat-value-row">
+        <text class="stat-value">{{stats.avgCheckinRate || 0}}%</text>
+      </view>
+      <text class="stat-label">近7日打卡率</text>
+    </view>
+    <!-- 最长连续打卡 -->
+    <view class="stat-item">
+      <view class="stat-value-row">
+        <text class="stat-value">{{stats.longestStreak || 0}}</text>
+      </view>
+      <text class="stat-label">最长连续</text>
+    </view>
+    <!-- 本周新增能量 -->
+    <view class="stat-item">
+      <view class="stat-value-row">
+        <text class="stat-value">{{stats.weeklyEnergy || 0}}</text>
+      </view>
+      <text class="stat-label">本周能量</text>
+    </view>
+  </view>
+</view>
+
+<!-- 8. 底部申请按钮（根据状态显示不同文字） -->
+<view class="bottom-bar">
+  <!-- 已加入 -->
+  <button class="join-btn joined" wx:if="{{groupData.isJoined}}" bindtap="onJoin">
+    已加入
+  </button>
+  <!-- 已申请 -->
+  <button class="join-btn applied" wx:elif="{{groupData.isApplied}}" bindtap="onJoin">
+    申请审核中
+  </button>
+  <!-- 未申请 -->
+  <button class="join-btn" wx:else bindtap="onJoin">
+    申请加入
+  </button>
+</view>
+
+</view>

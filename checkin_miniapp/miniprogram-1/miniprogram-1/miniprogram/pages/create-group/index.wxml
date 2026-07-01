@@ -1,0 +1,282 @@
+<!-- pages/create-group/create-group.wxml -->
+<!-- 创建小组页 -->
+
+<view class="container">
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-back-icon">←</text>
+    </view>
+    <text class="nav-title">创建小组</text>
+  </view>
+
+  <view class="card">
+    <view class="section-title">
+      <text class="section-icon">🖼️</text>
+      <text>小组头像</text>
+    </view>
+    <view class="avatar-section" bindtap="chooseAvatar">
+      <image wx:if="{{formData.avatar}}" class="group-avatar" src="{{formData.avatar}}" mode="aspectFill"/>
+      <view wx:else class="avatar-placeholder">
+        <text class="avatar-icon">📷</text>
+        <text class="avatar-text">点击上传头像</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">
+      <text class="section-icon">📝</text>
+      <text>小组信息</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">小组名称 <text class="required">*</text></text>
+      <input
+        class="form-input"
+        placeholder="请输入小组名称"
+        value="{{formData.groupName}}"
+        maxlength="20"
+        bindinput="onNameInput"
+      />
+      <view class="input-count">{{formData.groupName.length}}/20</view>
+    </view>
+    <view class="divider"></view>
+    <view class="form-item">
+      <text class="form-label">小组简介 <text class="required">*</text></text>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入小组简介，让大家了解你们的小组"
+        value="{{formData.description}}"
+        maxlength="100"
+        bindinput="onDescInput"
+      />
+      <view class="input-count">{{formData.description.length}}/100</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">
+      <text class="section-icon">🔐</text>
+      <text>小组类型</text>
+    </view>
+    <view class="radio-group">
+      <view
+        class="radio-item {{formData.joinType === 'public' ? 'selected' : ''}}"
+        bindtap="selectJoinType"
+        data-type="public"
+      >
+        <view class="radio-dot {{formData.joinType === 'public' ? 'active' : ''}}"></view>
+        <view class="radio-content">
+          <text class="radio-title">公开小组</text>
+          <text class="radio-desc">任何人都可以搜索并加入</text>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view
+        class="radio-item {{formData.joinType === 'invite' ? 'selected' : ''}}"
+        bindtap="selectJoinType"
+        data-type="invite"
+      >
+        <view class="radio-dot {{formData.joinType === 'invite' ? 'active' : ''}}"></view>
+        <view class="radio-content">
+          <text class="radio-title">仅邀请</text>
+          <text class="radio-desc">需要邀请码才能加入</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">
+      <text class="section-icon">⚡</text>
+      <text>惩罚模式</text>
+    </view>
+    <view class="radio-group">
+      <view
+        class="radio-item {{formData.punishmentMode === 'mild' ? 'selected' : ''}}"
+        bindtap="selectPunishmentMode"
+        data-mode="mild"
+      >
+        <view class="radio-dot {{formData.punishmentMode === 'mild' ? 'active' : ''}}"></view>
+        <view class="radio-content">
+          <text class="radio-title">🌿 温和模式</text>
+          <text class="radio-desc">仅与小组种树进度相关，无额外惩罚</text>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view
+        class="radio-item {{formData.punishmentMode === 'dare' ? 'selected' : ''}}"
+        bindtap="selectPunishmentMode"
+        data-mode="dare"
+      >
+        <view class="radio-dot {{formData.punishmentMode === 'dare' ? 'active' : ''}}"></view>
+        <view class="radio-content">
+          <text class="radio-title">🎲 娱乐模式</text>
+          <text class="radio-desc">熟人朋友适用，缺勤抽取大冒险并由组员确认</text>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view
+        class="radio-item {{formData.punishmentMode === 'donation' ? 'selected' : ''}}"
+        bindtap="selectPunishmentMode"
+        data-mode="donation"
+      >
+        <view class="radio-dot {{formData.punishmentMode === 'donation' ? 'active' : ''}}"></view>
+        <view class="radio-content">
+          <text class="radio-title">❤️ 公益模式</text>
+          <text class="radio-desc">缺勤需上传向公益组织捐款的证明</text>
+        </view>
+      </view>
+    </view>
+    <block wx:if="{{formData.punishmentMode === 'donation'}}">
+      <view class="donation-section">
+        <text class="form-label">每次未打卡捐款金额</text>
+        <view class="input-with-unit">
+          <input
+            class="form-input unit-input"
+            type="digit"
+            placeholder="请输入金额"
+            value="{{formData.donationAmount}}"
+            bindinput="onDonationInput"
+          />
+          <text class="unit-text">元</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="section-title">
+      <text class="section-icon">✅</text>
+      <text>打卡方式</text>
+    </view>
+    <text class="card-subtitle">每组选择一种打卡方式，可设置打卡时段</text>
+
+    <view class="habit-list" wx:if="{{formData.checkinConfig}}">
+      <view class="habit-item">
+        <view class="habit-main">
+          <view class="habit-name">{{formData.checkinConfig.name}}</view>
+          <view class="habit-meta">
+            <text class="habit-tag photo-tag" wx:if="{{formData.checkinConfig.type === 'photo'}}">📷 拍照打卡·组长审核</text>
+            <text class="habit-tag text-tag" wx:if="{{formData.checkinConfig.type === 'text'}}">📝 文字打卡·组长审核</text>
+            <text class="habit-tag time-tag" wx:if="{{formData.checkinConfig.type === 'button'}}">✅ 按钮打卡·无需审核</text>
+            <text class="habit-tag time-tag">⏰ {{formData.checkinConfig.timeRange}}</text>
+            <text class="habit-tag text-tag" wx:if="{{formData.checkinConfig.type === 'text'}}">至少{{formData.checkinConfig.textMinLength}}字</text>
+          </view>
+          <text class="habit-requirement" wx:if="{{formData.checkinConfig.requirement}}">📋 {{formData.checkinConfig.requirement}}</text>
+        </view>
+        <view class="habit-delete" bindtap="deleteHabit">
+          <text class="delete-icon">🗑️</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="add-habit-btn" bindtap="showAddHabitModal">
+      <text class="add-icon">+</text>
+      <text class="add-text">{{formData.checkinConfig ? '修改打卡方式' : '设置打卡方式'}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-placeholder"></view>
+</view>
+
+<view class="footer">
+  <button
+    class="create-btn {{canSubmit ? 'active' : ''}}"
+    bindtap="onCreate"
+    disabled="{{!canSubmit}}"
+  >
+    <text class="create-btn-text">创建小组</text>
+  </button>
+</view>
+
+<view class="modal-mask" wx:if="{{showHabitModal}}" bindtap="closeHabitModal"></view>
+<view class="habit-modal {{showHabitModal ? 'show' : ''}}">
+  <view class="modal-header">
+    <text class="modal-title">设置打卡方式</text>
+    <text class="modal-close" bindtap="closeHabitModal">✕</text>
+  </view>
+
+  <view class="modal-body">
+    <view class="modal-form-item">
+      <text class="modal-label">习惯名称</text>
+      <input
+        class="modal-input"
+        placeholder="例如：早起打卡、读书打卡"
+        value="{{newHabit.name}}"
+        bindinput="onHabitNameInput"
+      />
+    </view>
+
+    <view class="modal-form-item">
+      <text class="modal-label">打卡类型</text>
+      <view class="type-selector">
+        <view
+          class="type-option {{newHabit.type === 'photo' ? 'selected' : ''}}"
+          bindtap="selectHabitType"
+          data-type="photo"
+        >
+          <text class="type-icon">📷</text>
+          <text class="type-name">拍照打卡</text>
+          <text class="type-desc">上传照片，组长审核后生效</text>
+        </view>
+        <view
+          class="type-option {{newHabit.type === 'text' ? 'selected' : ''}}"
+          bindtap="selectHabitType"
+          data-type="text"
+        >
+          <text class="type-icon">📝</text>
+          <text class="type-name">文字打卡</text>
+          <text class="type-desc">提交文字，组长审核后生效</text>
+        </view>
+        <view
+          class="type-option {{newHabit.type === 'button' ? 'selected' : ''}}"
+          bindtap="selectHabitType"
+          data-type="button"
+        >
+          <text class="type-icon">✅</text>
+          <text class="type-name">按钮打卡</text>
+          <text class="type-desc">点击按钮，无需审核</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-form-item">
+      <text class="modal-label">打卡时段</text>
+      <input
+        class="modal-input"
+        placeholder="例如：6:00-8:00"
+        value="{{newHabit.timeRange}}"
+        bindinput="onTimeRangeInput"
+      />
+      <text class="modal-hint">三种打卡方式均可设置时段，格式：开始-结束</text>
+    </view>
+
+    <view class="modal-form-item" wx:if="{{newHabit.type === 'text'}}">
+      <text class="modal-label">最少字数</text>
+      <input
+        class="modal-input"
+        type="number"
+        placeholder="例如：20"
+        value="{{newHabit.textMinLength}}"
+        bindinput="onTextMinLengthInput"
+      />
+      <text class="modal-hint">组员提交的文字需达到该字数</text>
+    </view>
+
+    <view class="modal-form-item">
+      <text class="modal-label">任务要求</text>
+      <textarea
+        class="modal-textarea"
+        placeholder="例如：请根据今天阅读过的书籍写一写读后感吧！"
+        value="{{newHabit.requirement}}"
+        maxlength="200"
+        bindinput="onRequirementInput"
+      />
+      <text class="modal-hint">组员打卡时会看到这段要求（选填，最多200字）</text>
+    </view>
+  </view>
+
+  <view class="modal-footer">
+    <button class="modal-btn confirm" bindtap="confirmHabit">确定</button>
+  </view>
+</view>

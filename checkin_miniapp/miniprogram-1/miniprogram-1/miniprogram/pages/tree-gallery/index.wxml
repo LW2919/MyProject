@@ -1,0 +1,133 @@
+<!--pages/tree-gallery/tree-gallery.wxml-->
+<view class="container">
+  <!-- 顶部：当前小组树木 -->
+  <view class="header-card">
+    <view class="header-title">
+      <text class="title-text">🌳 小组树木</text>
+      <text class="refresh-btn" bindtap="onRefresh">🔄</text>
+    </view>
+    
+    <!-- 当前树木展示 -->
+    <view class="current-tree">
+      <!-- 树图片 -->
+      <view class="tree-display">
+        <block wx:if="{{imageLoadError[currentSpecies] !== true}}">
+          <image
+            class="tree-image"
+            src="{{treeImagePath}}"
+            mode="aspectFit"
+            binderror="onImageError"
+            data-code="{{currentSpecies}}"
+          />
+        </block>
+        <block wx:else>
+          <view class="tree-fallback">
+            <text class="fallback-emoji">🌳</text>
+          </view>
+        </block>
+      </view>
+      
+      <!-- 树木信息 -->
+      <view class="tree-info">
+        <view class="tree-name">{{currentSpeciesName}}·{{currentStageName}}</view>
+        
+        <!-- 能量进度条 -->
+        <view class="energy-section">
+          <view class="energy-label">能量</view>
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{energyProgress.percent}}%"></view>
+          </view>
+          <view class="energy-value">{{energyProgress.displayText}}</view>
+        </view>
+        
+        <view class="stats-row">
+          <view class="stat-item">
+            <view class="stat-value">{{lifetimeEnergy}}</view>
+            <view class="stat-label">累计总能量</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{consecutiveFullDays}}</view>
+            <view class="stat-label">连续全员打卡</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-value">{{currentEnergy}}</view>
+            <view class="stat-label">当前能量</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 树种列表 -->
+  <view class="section-title">
+    <text>🗂 树木图鉴</text>
+    <text class="hint-text">点击查看，组长可切换</text>
+  </view>
+
+  <view class="species-grid">
+    <block wx:for="{{speciesList}}" wx:key="code">
+      <view class="species-card {{item.isCurrent ? 'current' : ''}} {{item.isUnlocked ? 'unlocked' : 'locked'}}">
+        <!-- 使用中标签 -->
+        <view wx:if="{{item.isCurrent}}" class="current-badge">使用中</view>
+        
+        <!-- 树种图片 -->
+        <view class="species-image-wrap">
+          <block wx:if="{{imageLoadError[item.code] !== true}}">
+            <image
+              class="species-image"
+              src="{{item.imagePath}}"
+              mode="aspectFit"
+              binderror="onImageError"
+              data-code="{{item.code}}"
+            />
+          </block>
+          <block wx:else>
+            <text class="species-emoji">{{item.code === 'oak' ? '🌳' : item.code === 'maple' ? '🍁' : item.code === 'cherry' ? '🌸' : '🌲'}}</text>
+          </block>
+          <!-- 未解锁遮罩 -->
+          <view wx:if="{{!item.isUnlocked}}" class="lock-overlay">
+            <text class="lock-icon">🔒</text>
+          </view>
+        </view>
+        
+        <!-- 树种信息 -->
+        <view class="species-info">
+          <view class="species-name">{{item.name}}</view>
+          <view class="species-condition">{{item.unlockCondition}}</view>
+        </view>
+        
+        <!-- 解锁状态 / 操作 -->
+        <view class="species-footer">
+          <block wx:if="{{item.isUnlocked}}">
+            <block wx:if="{{item.isCurrent}}">
+              <text class="status-text">当前树种</text>
+            </block>
+            <block wx:elif="{{isLeader}}">
+              <button class="switch-btn" size="mini" bindtap="onSwitchSpecies" data-species="{{item.code}}">
+                切换到此树种
+              </button>
+            </block>
+            <block wx:else>
+              <text class="status-text">已解锁</text>
+            </block>
+          </block>
+          <block wx:else>
+            <text class="progress-text">{{item.progressText}}</text>
+          </block>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 说明文字 -->
+  <view class="tip-card">
+    <text class="tip-title">💡 解锁说明</text>
+    <view class="tip-line">· 橡树：初始解锁，无需额外条件</view>
+    <view class="tip-line">· 枫树：小组累计总能量达到 2400 时自动解锁</view>
+    <view class="tip-line">· 樱花树：小组累计总能量达到 4800 时自动解锁</view>
+    <view class="tip-line">· 松树：连续 30 天全员打卡才能解锁</view>
+    <view class="tip-line">· 能量 ≥ 2400 时组长可切换树种（消耗 2400 能量）</view>
+  </view>
+</view>
+
+

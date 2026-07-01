@@ -1,0 +1,143 @@
+<!-- components/checkin-popup/checkin-popup.wxml -->
+<!-- 打卡弹窗组件 - 美化版 -->
+<view class="popup-container" wx:if="{{show}}">
+  <!-- 遮罩层 -->
+  <view class="popup-mask" catchtap="onMaskTap"></view>
+
+  <!-- 弹窗内容 -->
+  <view class="popup-content" animation="{{popupAnimation}}">
+    <!-- 顶部标题栏 -->
+    <view class="popup-header">
+      <view class="header-left">
+        <text class="title-icon">🌟</text>
+        <text class="popup-title">今日共振打卡</text>
+      </view>
+      <view class="popup-close" catchtap="onClose">
+        <text class="close-icon">✕</text>
+      </view>
+    </view>
+
+    <!-- 进度信息（标题下方） -->
+    <view class="progress-section">
+      <view class="progress-text">
+        <text class="progress-label">今日完成：</text>
+        <text class="progress-value">{{completedCount}}/{{localHabits.length}}</text>
+        <text class="progress-unit"> 个习惯</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+      </view>
+    </view>
+
+    <!-- 小组信息行 -->
+    <view class="group-info-row" wx:if="{{groupName}}">
+      <text class="group-icon">🌳</text>
+      <text class="group-name">{{groupName}}</text>
+    </view>
+
+    <!-- 习惯列表（可滚动） -->
+    <scroll-view class="habits-list" scroll-y="true">
+      <view class="habit-card {{item.completed ? 'habit-completed' : ''}}" wx:for="{{localHabits}}" wx:key="id">
+        <!-- 第一行：习惯名称（加粗）+ 时间/时长（灰色小字） -->
+        <view class="habit-header">
+          <view class="habit-title-wrap">
+            <text class="habit-name">{{item.name}}</text>
+            <text class="habit-time" wx:if="{{item.timeRange}}">{{item.timeRange}}</text>
+            <text class="habit-time" wx:elif="{{item.duration}}">{{item.duration}}分钟</text>
+          </view>
+          <!-- 已完成标签 -->
+          <view class="habit-status-badge" wx:if="{{item.completed}}">
+            <text class="status-badge-text">✅ 已完成</text>
+          </view>
+        </view>
+
+        <!-- 第二行：打卡说明（灰色小字，带图标） -->
+        <view class="habit-desc-row">
+          <text class="desc-icon" wx:if="{{item.type === 'photo'}}">📷</text>
+          <text class="desc-icon" wx:elif="{{item.type === 'image'}}">🖼️</text>
+          <text class="desc-icon" wx:elif="{{item.type === 'text'}}">📝</text>
+          <text class="desc-icon" wx:elif="{{item.type === 'timer'}}">⏱️</text>
+          <text class="habit-desc-text">{{item.desc}}</text>
+        </view>
+
+        <!-- 文字输入区 -->
+        <view class="text-checkin-area" wx:if="{{item.type === 'text' && !item.completed}}">
+          <textarea
+            class="text-input"
+            placeholder="请输入打卡文字..."
+            value="{{item.textContent}}"
+            bindinput="onTextInput"
+            data-id="{{item.id}}"
+            maxlength="500"
+            auto-height
+          />
+          <text class="text-count">{{item.textContent.length || 0}}/{{item.minLength || 20}} 字</text>
+        </view>
+
+        <!-- 第三行：打卡按钮（右对齐） -->
+        <view class="habit-action-row">
+          <!-- 拍照打卡 - 未完成 -->
+          <view class="checkin-btn btn-gradient" catchtap="onPhotoCheckin" data-id="{{item.id}}" wx:if="{{item.type === 'photo' && !item.completed}}">
+            <text class="btn-text">📷 拍照打卡</text>
+          </view>
+          <!-- 拍照打卡 - 已完成 -->
+          <view class="checkin-btn btn-done" wx:if="{{item.type === 'photo' && item.completed}}">
+            <text class="btn-done-text">✅ 已完成</text>
+          </view>
+
+          <!-- 上传截图 - 未完成 -->
+          <view class="checkin-btn btn-gradient" catchtap="onImageCheckin" data-id="{{item.id}}" wx:if="{{item.type === 'image' && !item.completed}}">
+            <text class="btn-text">🖼️ 上传截图</text>
+          </view>
+          <!-- 上传截图 - 已完成 -->
+          <view class="checkin-btn btn-done" wx:if="{{item.type === 'image' && item.completed}}">
+            <text class="btn-done-text">✅ 已完成</text>
+          </view>
+
+          <!-- 文字打卡 - 未完成 -->
+          <view class="checkin-btn btn-gradient" catchtap="onTextCheckin" data-id="{{item.id}}" wx:if="{{item.type === 'text' && !item.completed}}">
+            <text class="btn-text">📝 提交文字</text>
+          </view>
+          <!-- 文字打卡 - 已完成 -->
+          <view class="checkin-btn btn-done" wx:if="{{item.type === 'text' && item.completed}}">
+            <text class="btn-done-text">✅ 已完成</text>
+          </view>
+
+          <!-- 倒计时 - 未完成且未计时 -->
+          <view class="checkin-btn btn-gradient" catchtap="onTimerCheckin" data-id="{{item.id}}" wx:if="{{item.type === 'timer' && !item.completed && !item.isTiming}}">
+            <text class="btn-text">⏱️ 开始冥想</text>
+          </view>
+          <!-- 倒计时 - 计时中 -->
+          <view class="checkin-btn btn-timing" wx:if="{{item.type === 'timer' && item.isTiming && !item.completed}}">
+            <text class="btn-timing-text">🧘 {{timerDisplay}}</text>
+          </view>
+          <!-- 倒计时 - 暂停（弹窗关闭后） -->
+          <view class="checkin-btn btn-paused" catchtap="onTimerCheckin" data-id="{{item.id}}" wx:if="{{item.type === 'timer' && !item.completed && !item.isTiming && item.remainingSeconds > 0 && item.remainingSeconds < (item.duration ? item.duration * 60 : 900)}}">
+            <text class="btn-paused-text">⏸️ 继续冥想</text>
+          </view>
+          <!-- 倒计时 - 已完成 -->
+          <view class="checkin-btn btn-done" wx:if="{{item.type === 'timer' && item.completed}}">
+            <text class="btn-done-text">✅ 已完成</text>
+          </view>
+        </view>
+
+        <!-- 已完成后的附加信息 -->
+        <view class="completed-detail" wx:if="{{item.completed}}">
+          <view class="completed-status-row">
+            <text class="completed-status {{item.type === 'image' || item.type === 'text' ? 'review' : ''}}">{{item.uploadStatus || '打卡成功'}}</text>
+            <text class="completed-time">· {{item.checkinTime}}</text>
+          </view>
+          <text class="completed-text-preview" wx:if="{{item.type === 'text' && item.textContent}}">{{item.textContent}}</text>
+          <image class="preview-image" src="{{item.imagePath}}" mode="aspectFill" wx:if="{{item.imagePath}}" />
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 提交按钮（固定底部） -->
+    <view class="submit-section">
+      <view class="submit-btn {{canSubmit ? 'submit-active' : 'submit-disabled'}}" catchtap="onSubmit">
+        <text class="submit-text">{{canSubmit ? '🚀 提交打卡' : '完成全部习惯后可提交'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

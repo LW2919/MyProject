@@ -1,0 +1,8 @@
+{
+  "name": "updateUserProfile",
+  "version": "1.0.0",
+  "description": "更新用户资料：昵称、头像、签名、性别、生日，同时同步 group_members 表",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

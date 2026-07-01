@@ -1,0 +1,192 @@
+<!-- pages/checkin-calendar/checkin-calendar.wxml -->
+<!-- 打卡日历页 - 查看打卡历史、统计数据和习惯管理 -->
+
+<view class="page">
+
+<!-- 全页加载状态 -->
+<view class="page-loading" wx:if="{{loading}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 页面内容（加载完成后显示） -->
+<block wx:if="{{!loading}}">
+
+<!-- 1. 顶部导航栏 -->
+<view class="nav-bar">
+  <view class="nav-left" bindtap="goBack">
+    <text class="nav-back">‹</text>
+  </view>
+  <view class="nav-center">
+    <text class="nav-title">打卡日历</text>
+  </view>
+  <view class="nav-right" bindtap="goToHabitManage">
+    <text class="nav-manage-text">习惯管理</text>
+  </view>
+</view>
+
+<!-- 2. 习惯切换栏 -->
+<view class="habit-bar">
+  <scroll-view scroll-x class="habit-scroll" show-scrollbar="{{false}}" enhanced="{{true}}">
+    <view class="habit-list">
+      <view
+        class="habit-item {{currentHabitId === item.id ? 'active' : ''}}"
+        wx:for="{{habitList}}"
+        wx:key="id"
+        bindtap="switchHabit"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+        style="{{currentHabitId === item.id ? 'background:' + item.color + ';color:#fff;border-color:' + item.color + ';' : ''}}"
+      >
+        <text class="habit-icon">{{item.icon}}</text>
+        <text class="habit-name">{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 3. 月份切换 -->
+<view class="month-bar">
+  <view class="month-arrow" bindtap="changeMonth" data-delta="-1">
+    <text class="arrow-icon">◀</text>
+  </view>
+  <text class="month-text">{{currentYear}}年{{currentMonth}}月</text>
+  <view class="month-arrow" bindtap="changeMonth" data-delta="1">
+    <text class="arrow-icon">▶</text>
+  </view>
+</view>
+
+<!-- 4. 日历区域 -->
+<view class="calendar-card">
+  <!-- 星期标题 -->
+  <view class="week-header">
+    <view class="week-day" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <!-- 日期网格 -->
+  <view class="calendar-grid">
+    <view
+      class="day-cell {{item.isCurrentMonth ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.status === 'checkin' ? 'checkin' : ''}} {{item.status === 'continuous' ? 'continuous' : ''}} {{item.status === 'miss' ? 'miss' : ''}}"
+      wx:for="{{calendarGrid}}"
+      wx:key="date"
+      bindtap="onDateTap"
+      data-date="{{item.date}}"
+      data-current="{{item.isCurrentMonth}}"
+    >
+      <text class="day-number">{{item.day}}</text>
+      <view class="day-mark">
+        <text wx:if="{{item.status === 'checkin'}}" class="mark-dot checkin-dot"></text>
+        <text wx:if="{{item.status === 'continuous'}}" class="mark-fire">🔥</text>
+        <text wx:if="{{item.status === 'miss'}}" class="mark-dot miss-dot"></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view class="calendar-legend">
+    <view class="legend-item">
+      <view class="legend-dot legend-checkin"></view>
+      <text class="legend-text">已打卡</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot legend-miss"></view>
+      <text class="legend-text">缺卡</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot legend-continuous"></view>
+      <text class="legend-text">连续7天+</text>
+    </view>
+  </view>
+</view>
+
+<!-- 5. 统计卡片 -->
+<view class="stats-card">
+  <view class="stat-item">
+    <text class="stat-number">{{statistics.checkinDays}}</text>
+    <text class="stat-label">已打卡(天)</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item">
+    <text class="stat-number">{{statistics.completionRate}}%</text>
+    <text class="stat-label">完成率</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item">
+    <text class="stat-number">{{statistics.continuousDays}}<text class="fire-icon">🔥</text></text>
+    <text class="stat-label">连续打卡</text>
+  </view>
+</view>
+
+<!-- 6. 选中日期详情区域 -->
+<view class="detail-card">
+  <!-- 详情标题 -->
+  <view class="detail-header">
+    <text class="detail-date-text">📅 {{selectedDateDisplay}}</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="detail-loading" wx:if="{{selectedDetailLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 已打卡详情 -->
+  <block wx:if="{{!selectedDetailLoading && selectedDetail && (selectedDetail.status === 'checkin' || selectedDetail.status === 'continuous')}}">
+    <view class="detail-content">
+      <view class="detail-habit-row">
+        <text class="detail-habit-icon">{{currentHabitIcon}}</text>
+        <text class="detail-habit-name">{{currentHabitName}}打卡</text>
+        <view class="detail-continuous-tag" wx:if="{{selectedDetail.status === 'continuous'}}">
+          <text>🔥 连续打卡</text>
+        </view>
+      </view>
+
+      <!-- 图片区域 -->
+      <view class="detail-image-section" wx:if="{{selectedDetail.imageUrl}}" bindtap="previewImage">
+        <image class="detail-image" src="{{selectedDetail.imageUrl}}" mode="aspectFill" lazy-load/>
+        <view class="image-preview-hint">
+          <text>点击预览大图</text>
+        </view>
+      </view>
+
+      <!-- 备注 -->
+      <view class="detail-remark-section" wx:if="{{selectedDetail.remark}}">
+        <text class="detail-remark">{{selectedDetail.remark}}</text>
+      </view>
+
+      <!-- 打卡时间和状态 -->
+      <view class="detail-meta">
+        <view class="detail-time-row">
+          <text class="meta-icon">⏰</text>
+          <text class="meta-text">打卡时间：{{selectedDetail.checkinTime}}</text>
+        </view>
+        <view class="detail-status-tag pass">
+          <text>✅ 已完成</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 缺卡详情 -->
+  <block wx:if="{{!selectedDetailLoading && selectedDetail && selectedDetail.status === 'miss'}}">
+    <view class="detail-content miss-content">
+      <text class="miss-icon">⚠️</text>
+      <text class="miss-text">当日未打卡</text>
+      <text class="miss-hint">缺卡日期不可补打卡</text>
+    </view>
+  </block>
+
+  <!-- 无记录（未来日期或无数据） -->
+  <block wx:if="{{!selectedDetailLoading && selectedDetail && selectedDetail.status === 'none'}}">
+    <view class="detail-content empty-content">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无打卡记录</text>
+    </view>
+  </block>
+</view>
+
+<!-- 7. 底部安全区 -->
+<view class="safe-area"></view>
+
+</block>
+</view>

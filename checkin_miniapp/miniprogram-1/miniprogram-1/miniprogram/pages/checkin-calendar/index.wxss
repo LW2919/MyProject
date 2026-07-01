@@ -1,0 +1,592 @@
+/* pages/checkin-calendar/checkin-calendar.wxss */
+/* 打卡日历页 - 完整样式 */
+
+/* ========== 页面容器 ========== */
+.page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 0 32rpx 120rpx;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* 全页加载状态 */
+.page-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+/* ========== 1. 顶部导航栏 ========== */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 16rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.nav-left {
+  width: 80rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.nav-back {
+  font-size: 48rpx;
+  color: #333333;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.nav-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.nav-right {
+  width: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.nav-manage-text {
+  font-size: 26rpx;
+  color: #6366f1;
+  padding: 10rpx 24rpx;
+  background: #f0f4ff;
+  border-radius: 24rpx;
+  font-weight: 500;
+}
+
+/* ========== 2. 习惯切换栏 ========== */
+.habit-bar {
+  margin-top: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.habit-scroll {
+  white-space: nowrap;
+}
+
+.habit-list {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 4rpx 0;
+}
+
+.habit-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 14rpx 28rpx;
+  background: #ffffff;
+  border-radius: 40rpx;
+  border: 2rpx solid #e5e7eb;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.habit-item.active {
+  border-color: transparent;
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.25);
+}
+
+.habit-icon {
+  font-size: 30rpx;
+}
+
+.habit-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.habit-item.active .habit-name {
+  color: #ffffff;
+}
+
+/* ========== 3. 月份切换 ========== */
+.month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48rpx;
+  margin-bottom: 24rpx;
+}
+
+.month-arrow {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.month-arrow:active {
+  background: #f5f7fa;
+}
+
+.arrow-icon {
+  font-size: 22rpx;
+  color: #6366f1;
+}
+
+.month-text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2937;
+  min-width: 240rpx;
+  text-align: center;
+}
+
+/* ========== 4. 日历卡片 ========== */
+.calendar-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 星期标题 */
+.week-header {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.week-day {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: 500;
+  padding: 8rpx 0;
+}
+
+/* 日期网格 */
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.day-cell {
+  width: calc(100% / 7);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.day-cell:active {
+  transform: scale(0.95);
+}
+
+.day-number {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1;
+}
+
+/* 非当月日期 */
+.day-cell.other-month .day-number {
+  color: #d1d5db;
+}
+
+.day-cell.other-month {
+  opacity: 0.4;
+}
+
+/* 今天 */
+.day-cell.today {
+  border: 3rpx solid #6366f1;
+  border-radius: 16rpx;
+}
+
+.day-cell.today .day-number {
+  color: #6366f1;
+  font-weight: 700;
+}
+
+/* 选中日期 */
+.day-cell.selected {
+  background: #f0f4ff;
+}
+
+.day-cell.selected .day-number {
+  color: #6366f1;
+}
+
+/* 已打卡 */
+.day-cell.checkin {
+  background: #f0fdf4;
+}
+
+.day-cell.checkin .day-number {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+/* 连续打卡 */
+.day-cell.continuous {
+  background: #fffbeb;
+}
+
+.day-cell.continuous .day-number {
+  color: #f97316;
+  font-weight: 600;
+}
+
+/* 缺卡 */
+.day-cell.miss {
+  background: #fef2f2;
+}
+
+.day-cell.miss .day-number {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* 日期标记 */
+.day-mark {
+  position: absolute;
+  bottom: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mark-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mark-dot.checkin-dot {
+  background: #22c55e;
+}
+
+.mark-dot.miss-dot {
+  background: #ef4444;
+}
+
+.mark-fire {
+  font-size: 20rpx;
+  line-height: 1;
+}
+
+/* 图例 */
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.legend-checkin {
+  background: #22c55e;
+}
+
+.legend-miss {
+  background: #ef4444;
+}
+
+.legend-continuous {
+  background: #f97316;
+}
+
+.legend-text {
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+/* ========== 5. 统计卡片 ========== */
+.stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8rpx;
+  line-height: 1.2;
+}
+
+.fire-icon {
+  font-size: 32rpx;
+  margin-left: 4rpx;
+  vertical-align: middle;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 64rpx;
+  background: #e5e7eb;
+}
+
+/* ========== 6. 详情卡片 ========== */
+.detail-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.detail-header {
+  margin-bottom: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.detail-date-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* 加载中 */
+.detail-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 0;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #e5e7eb;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 已打卡详情 */
+.detail-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-habit-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.detail-habit-icon {
+  font-size: 40rpx;
+}
+
+.detail-habit-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.detail-continuous-tag {
+  font-size: 22rpx;
+  color: #f97316;
+  background: #fffbeb;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin-left: 8rpx;
+}
+
+/* 图片区域 */
+.detail-image-section {
+  margin-bottom: 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.detail-image {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 16rpx;
+  object-fit: cover;
+}
+
+.image-preview-hint {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.4));
+  text-align: center;
+  border-radius: 0 0 16rpx 16rpx;
+}
+
+.image-preview-hint text {
+  font-size: 22rpx;
+  color: #ffffff;
+}
+
+/* 备注 */
+.detail-remark-section {
+  margin-bottom: 24rpx;
+}
+
+.detail-remark {
+  font-size: 28rpx;
+  color: #4b5563;
+  line-height: 1.6;
+  padding: 24rpx;
+  background: #f5f7fa;
+  border-radius: 16rpx;
+}
+
+/* 打卡时间和状态 */
+.detail-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-time-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.meta-icon {
+  font-size: 28rpx;
+}
+
+.meta-text {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+.detail-status-tag {
+  font-size: 24rpx;
+  font-weight: 500;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.detail-status-tag.pass {
+  color: #22c55e;
+  background: #f0fdf4;
+}
+
+/* 缺卡详情 */
+.miss-content {
+  align-items: center;
+  padding: 64rpx 0;
+}
+
+.miss-icon {
+  font-size: 96rpx;
+  margin-bottom: 16rpx;
+}
+
+.miss-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #ef4444;
+  margin-bottom: 8rpx;
+}
+
+.miss-hint {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* 空状态 */
+.empty-content {
+  align-items: center;
+  padding: 64rpx 0;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #9ca3af;
+}
+
+/* ========== 7. 底部安全区 ========== */
+.safe-area {
+  height: constant(safe-area-inset-bottom);
+  height: env(safe-area-inset-bottom);
+  min-height: 40rpx;
+}

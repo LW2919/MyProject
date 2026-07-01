@@ -1,0 +1,114 @@
+<!-- pages/members/members.wxml -->
+<!-- 成员列表页 -->
+
+<view class="page">
+
+<!-- 1. 顶部导航栏 -->
+<view class="nav-bar">
+  <view class="nav-left" bindtap="onBack">
+    <text class="nav-arrow">←</text>
+  </view>
+  <view class="nav-center">
+    <text class="nav-title">成员列表</text>
+  </view>
+  <view class="nav-right">
+    <text class="nav-count">{{totalCount}}人</text>
+  </view>
+</view>
+
+<!-- 2. 统计卡片 -->
+<view class="stats-card">
+  <view class="stat-item">
+    <text class="stat-num">{{totalCount}}</text>
+    <text class="stat-label">总人数</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item">
+    <text class="stat-num">{{leaderCount}}</text>
+    <text class="stat-label">组长</text>
+  </view>
+  <view class="stat-divider"></view>
+  <view class="stat-item">
+    <text class="stat-num">{{trialCount}}</text>
+    <text class="stat-label">考察期</text>
+  </view>
+</view>
+
+<!-- 3. 搜索栏 -->
+<view class="search-bar">
+  <view class="search-input-wrap">
+    <text class="search-icon">🔍</text>
+    <input
+      class="search-input"
+      type="text"
+      placeholder="搜索成员昵称"
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+    <view class="search-clear" wx:if="{{searchKeyword}}" catchtap="onSearchClear">
+      <text class="clear-icon">✕</text>
+    </view>
+  </view>
+</view>
+
+<!-- 筛选标签 -->
+<view class="filter-bar">
+  <view
+    class="filter-tag {{filterType === item.key ? 'filter-active' : ''}}"
+    wx:for="{{filterOptions}}"
+    wx:key="key"
+    bindtap="onFilterChange"
+    data-type="{{item.key}}"
+  >
+    <text class="filter-text">{{item.label}}</text>
+  </view>
+</view>
+
+<!-- 4. 成员列表 -->
+<view class="member-list">
+  <view
+    class="member-item"
+    wx:for="{{members}}"
+    wx:key="id"
+    bindtap="onMemberTap"
+    data-id="{{item.id}}"
+  >
+    <!-- 头像 -->
+    <view class="member-avatar {{item.role === '组长' ? 'avatar-leader' : item.role === '考察期' ? 'avatar-trial' : ''}}">
+      <text class="avatar-text">{{item.avatar}}</text>
+    </view>
+
+    <!-- 信息区 -->
+    <view class="member-info">
+      <view class="info-top">
+        <text class="member-name">{{item.nickname}}</text>
+        <!-- 角色标签 -->
+        <view class="role-tag" wx:if="{{item.role === '组长'}}">
+          <text class="role-tag-text leader-tag">👑 组长</text>
+        </view>
+        <view class="role-tag" wx:elif="{{item.role === '考察期'}}">
+          <text class="role-tag-text trial-tag">🔴 考察期</text>
+        </view>
+      </view>
+      <view class="info-bottom">
+        <text class="streak-icon">🔥</text>
+        <text class="streak-text">连续打卡 {{item.streak}} 天</text>
+      </view>
+    </view>
+
+    <!-- 右箭头 -->
+    <text class="member-arrow">›</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{members.length === 0}}">
+    <text class="empty-icon">🔍</text>
+    <text class="empty-text">没有找到匹配的成员</text>
+  </view>
+</view>
+
+<!-- 底部安全区 -->
+<view class="bottom-safe"></view>
+
+</view>

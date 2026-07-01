@@ -1,0 +1,83 @@
+<!-- pages/discover/find.wxml -->
+<!-- 发现页 -->
+<view class="page">
+
+<!-- 1. 顶部搜索框区域 -->
+<view class="search-area">
+  <view class="search-box">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" type="text" placeholder="搜索小组名称或标签" placeholder-class="search-placeholder" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+  </view>
+</view>
+
+<!-- 2. 热门推荐标题 -->
+<view class="hot-title-area">
+  <view class="hot-title-left">
+    <text class="hot-title-text">🔥 热门推荐</text>
+  </view>
+  <view class="hot-title-right" bindtap="onViewMore">
+    <text class="hot-more-text">更多</text>
+    <text class="hot-more-arrow">›</text>
+  </view>
+</view>
+
+<!-- 3. 小组卡片列表（wx:for 渲染） -->
+<view class="group-list-area">
+  <view
+    wx:for="{{groupList}}"
+    wx:key="id"
+    class="group-card"
+    bindtap="goToPreview"
+    data-group="{{item}}"
+  >
+    <!-- 左侧图标 -->
+    <view class="card-left">
+      <text class="card-icon">{{item.icon}}</text>
+    </view>
+
+    <!-- 右侧内容 -->
+    <view class="card-content">
+      <!-- 第一行：图标 + 小组名 + 树形态 -->
+      <view class="card-row card-row-1">
+        <text class="row-icon">{{item.icon}}</text>
+        <text class="row-name">{{item.name}}</text>
+        <text class="row-stage">{{item.treeStage}}</text>
+      </view>
+
+      <!-- 第二行：标签们 -->
+      <view class="card-row card-row-2">
+        <text
+          wx:for="{{item.tags}}"
+          wx:for-item="tag"
+          wx:key="index"
+          class="tag"
+        >{{tag}}</text>
+      </view>
+
+      <!-- 第三行：🔥 人数 · 惩罚模式 · 成立天数 -->
+      <view class="card-row card-row-3">
+        <text class="row-fire">🔥</text>
+        <text class="row-meta">{{item.memberCount}}/{{item.maxMembers}}人</text>
+        <text class="row-sep">·</text>
+        <text class="row-punishment-icon">{{item.punishmentIcon}}</text>
+        <text class="row-punishment">{{item.punishment}}</text>
+        <text class="row-sep">·</text>
+        <text class="row-days">成立{{item.days}}天</text>
+      </view>
+    </view>
+
+    <!-- 右侧：加入按钮 -->
+    <view class="card-right">
+      <view
+        class="join-btn"
+        catchtap="onJoinTap"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        <text>加入</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

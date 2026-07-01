@@ -1,0 +1,157 @@
+<!-- pages/profile/profile.wxml -->
+<view class="page">
+
+<!-- 1. 用户信息区域（数据从后端获取） -->
+<view class="profile-header">
+  <!-- 左侧：头像 + 昵称 + 统计 -->
+  <view class="profile-left">
+    <view class="profile-avatar-wrap">
+      <image
+        class="profile-avatar"
+        src="{{avatarUrl || '/images/avatar.png'}}"
+        mode="aspectFill"
+        wx:if="{{avatarUrl}}"
+      />
+      <view class="profile-avatar-default" wx:else>
+        <text class="avatar-default-text">{{nickname ? nickname[0] : '我'}}</text>
+      </view>
+    </view>
+    <view class="profile-info">
+      <text class="profile-nickname">{{nickname || '加载中...'}}</text>
+      <view class="profile-stats">
+        <view class="stat-chip">
+          <text class="stat-chip-icon">🔥</text>
+          <text class="stat-chip-text">连续打卡 {{streakDays || 0}}天</text>
+        </view>
+        <view class="stat-chip">
+          <text class="stat-chip-icon">⚡</text>
+          <text class="stat-chip-text">贡献 {{totalEnergy || 0}}能量</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!-- 右侧：编辑图标 -->
+  <view class="profile-edit-btn" bindtap="onEditProfile">
+    <text class="edit-icon">✏️</text>
+  </view>
+</view>
+
+<!-- 2. 我的小组 -->
+<view class="group-section-header" bindtap="onOpenGroupPicker">
+  <text class="section-title">我的小组</text>
+  <text class="group-switch-btn" wx:if="{{myGroups.length > 1}}">切换 ▼</text>
+</view>
+<view class="group-card" bindtap="onOpenGroupPicker">
+  <view class="group-card-header">
+    <text class="group-card-title">{{currentGroup.name || '暂无小组'}}</text>
+    <view class="status-tag" wx:if="{{currentGroup.name}}">
+      <view class="status-dot"></view>
+      <text>{{currentGroup.statusText || '进行中'}}</text>
+    </view>
+  </view>
+  <text class="group-card-progress" wx:if="{{currentGroup.name}}">{{currentGroup.todayCheckin || 0}}/{{currentGroup.memberCount || 0}}人打卡</text>
+  <view class="group-card-progress-bar" wx:if="{{currentGroup.name}}">
+    <view class="group-card-progress-fill" style="width: {{currentGroup.progressPercent || 0}}%;"></view>
+  </view>
+  <text class="group-card-empty" wx:else>加入或创建小组后，可在这里查看</text>
+  <view class="group-card-footer">
+    <view class="create-group-btn" catchtap="onCreateGroup">
+      <text>+ 创建小组</text>
+    </view>
+  </view>
+</view>
+
+<!-- 3. 成就徽章 -->
+<view class="badges-section">
+  <text class="section-title">成就徽章</text>
+  <view class="badges-grid">
+    <!-- 修改：成就徽章从后端动态获取 -->
+    <view class="badge-item" wx:for="{{badges}}" wx:key="name">
+      <view class="badge-circle">
+        <text class="badge-icon">{{item.icon}}</text>
+      </view>
+      <text class="badge-name">{{item.name}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 4. 功能菜单 -->
+<view class="menu-section">
+  <view class="menu-item" bindtap="onGoTestPunishment">
+    <view class="menu-left">
+      <view class="menu-icon-box" style="background: #FEF3C7;">
+        <text class="menu-icon" style="color: #D97706;">🧪</text>
+      </view>
+      <text class="menu-text">惩罚测试（模拟缺勤）</text>
+    </view>
+    <text class="menu-arrow">›</text>
+  </view>
+  <view class="menu-item" bindtap="onAccountSetting">
+    <view class="menu-left">
+      <view class="menu-icon-box" style="background: #E3F2FD;">
+        <text class="menu-icon" style="color: #2196F3;">👤</text>
+      </view>
+      <text class="menu-text">账号管理</text>
+    </view>
+    <text class="menu-arrow">›</text>
+  </view>
+  <view class="menu-item" bindtap="onNotificationSetting">
+    <view class="menu-left">
+      <view class="menu-icon-box" style="background: #FFF3E0;">
+        <text class="menu-icon" style="color: #FF9800;">🔔</text>
+      </view>
+      <text class="menu-text">通知设置</text>
+    </view>
+    <text class="menu-arrow">›</text>
+  </view>
+  <view class="menu-item" bindtap="onHelp">
+    <view class="menu-left">
+      <view class="menu-icon-box" style="background: #E8F5E9;">
+        <text class="menu-icon" style="color: #4CAF50;">💬</text>
+      </view>
+      <text class="menu-text">帮助反馈</text>
+    </view>
+    <text class="menu-arrow">›</text>
+  </view>
+  <view class="menu-item" bindtap="onAbout">
+    <view class="menu-left">
+      <view class="menu-icon-box" style="background: #F3E5F5;">
+        <text class="menu-icon" style="color: #9C27B0;">ℹ️</text>
+      </view>
+      <text class="menu-text">关于我们</text>
+    </view>
+    <text class="menu-arrow">›</text>
+  </view>
+</view>
+
+<!-- 5. 底部退出登录 -->
+<view class="logout-wrap">
+  <text class="logout-text" bindtap="onLogout">退出登录</text>
+</view>
+
+<!-- 小组切换弹层 -->
+<view class="picker-mask" wx:if="{{showGroupPicker}}" bindtap="onCloseGroupPicker"></view>
+<view class="group-picker {{showGroupPicker ? 'show' : ''}}">
+  <view class="picker-header">
+    <text class="picker-title">选择小组</text>
+    <text class="picker-close" bindtap="onCloseGroupPicker">✕</text>
+  </view>
+  <scroll-view scroll-y class="picker-list">
+    <view
+      class="picker-item {{item.id === currentGroupId ? 'active' : ''}}"
+      wx:for="{{myGroups}}"
+      wx:key="id"
+      bindtap="onSelectGroup"
+      data-id="{{item.id}}"
+    >
+      <text class="picker-item-icon">{{item.icon}}</text>
+      <view class="picker-item-info">
+        <text class="picker-item-name">{{item.name}}</text>
+        <text class="picker-item-meta">{{item.todayCheckin || 0}}/{{item.memberCount || 0}}人打卡</text>
+      </view>
+      <text class="picker-item-check" wx:if="{{item.id === currentGroupId}}">✓</text>
+    </view>
+  </scroll-view>
+</view>
+
+</view>

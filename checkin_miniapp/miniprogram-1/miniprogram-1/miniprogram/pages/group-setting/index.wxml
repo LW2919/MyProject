@@ -1,0 +1,258 @@
+<!-- pages/group-setting/group-setting.wxml -->
+<!-- 小组设置页（组长专用） -->
+
+<view class="page">
+
+<!-- 1. 顶部导航栏 -->
+<view class="nav-bar">
+  <view class="nav-left" bindtap="onBack">
+    <text class="nav-arrow">←</text>
+  </view>
+  <view class="nav-center">
+    <text class="nav-title">小组设置</text>
+  </view>
+  <view class="nav-right" bindtap="onSave">
+    <text class="nav-save {{hasChanged ? 'save-active' : 'save-disabled'}}">保存</text>
+  </view>
+</view>
+
+<!-- 2. 小组基本信息卡片 -->
+<view class="card">
+  <text class="card-title">小组基本信息</text>
+
+  <!-- 小组名称 -->
+  <view class="form-item">
+    <text class="form-label">小组名称</text>
+    <input
+      class="form-input"
+      type="text"
+      maxlength="{{nameMax}}"
+      placeholder="请输入小组名称"
+      value="{{groupSetting.name}}"
+      bindinput="onNameInput"
+    />
+    <text class="form-counter">{{groupSetting.name.length}}/{{nameMax}}</text>
+  </view>
+
+  <!-- 小组简介 -->
+  <view class="form-item form-item-textarea">
+    <text class="form-label">小组简介</text>
+    <textarea
+      class="form-textarea"
+      maxlength="{{descMax}}"
+      placeholder="请输入小组简介"
+      value="{{groupSetting.description}}"
+      bindinput="onDescInput"
+      auto-height="{{true}}"
+    />
+    <text class="form-counter">{{descLength}}/{{descMax}}</text>
+  </view>
+</view>
+
+<!-- 3. 打卡阈值设置卡片 -->
+<view class="card">
+  <text class="card-title">打卡率枯萎阈值</text>
+
+  <view class="threshold-row">
+    <slider
+      class="threshold-slider"
+      min="50"
+      max="95"
+      step="5"
+      value="{{groupSetting.witherThreshold}}"
+      activeColor="#22c55e"
+      backgroundColor="#e5e7eb"
+      block-size="24"
+      bindchange="onThresholdChange"
+    />
+    <text class="threshold-value">{{groupSetting.witherThreshold}}%</text>
+  </view>
+
+  <text class="threshold-desc">连续{{witherDays}}天打卡率低于此值，树木将枯萎</text>
+</view>
+
+<!-- 树木图鉴入口卡片 -->
+<view class="card">
+  <text class="card-title">树木图鉴</text>
+
+  <view class="tree-gallery-entry" bindtap="onGoTreeGallery">
+    <view class="tree-entry-left">
+      <image class="tree-entry-image" src="{{currentTreeImage}}" mode="aspectFit"/>
+      <view class="tree-entry-info">
+        <text class="tree-entry-name">当前树种：{{currentTreeName}}</text>
+        <text class="tree-entry-status">{{treeStatusText}} · 能量 {{treeEnergy}}</text>
+      </view>
+    </view>
+    <view class="tree-entry-right">
+      <text class="tree-entry-arrow">›</text>
+    </view>
+  </view>
+
+  <text class="tree-gallery-hint">树木成熟后可切换树种，已解锁的树种永久保留</text>
+</view>
+
+<!-- 4. 加入方式卡片 -->
+<view class="card">
+  <text class="card-title">加入方式</text>
+
+  <view class="option-group">
+    <view
+      class="option-item {{groupSetting.joinType === 'public' ? 'option-active' : ''}}"
+      bindtap="onJoinTypeChange"
+      data-type="public"
+    >
+      <text class="option-icon">🔓</text>
+      <view class="option-content">
+        <text class="option-name">公开</text>
+        <text class="option-desc">任何人可加入</text>
+      </view>
+      <view class="option-radio {{groupSetting.joinType === 'public' ? 'radio-checked' : ''}}"></view>
+    </view>
+
+    <view
+      class="option-item {{groupSetting.joinType === 'invite' ? 'option-active' : ''}}"
+      bindtap="onJoinTypeChange"
+      data-type="invite"
+    >
+      <text class="option-icon">🔐</text>
+      <view class="option-content">
+        <text class="option-name">仅邀请</text>
+        <text class="option-desc">需邀请码才能加入</text>
+      </view>
+      <view class="option-radio {{groupSetting.joinType === 'invite' ? 'radio-checked' : ''}}"></view>
+    </view>
+  </view>
+</view>
+
+<!-- 5. 惩罚模式卡片 -->
+<view class="card">
+  <text class="card-title">惩罚模式</text>
+
+  <view class="option-group">
+    <view
+      class="option-item {{groupSetting.punishmentMode === 'mild' ? 'option-active' : ''}}"
+      bindtap="onPunishmentChange"
+      data-mode="mild"
+    >
+      <text class="option-icon">🌿</text>
+      <view class="option-content">
+        <text class="option-name">温和模式</text>
+        <text class="option-desc">仅与小组种树进度相关，无额外惩罚</text>
+      </view>
+      <view class="option-radio {{groupSetting.punishmentMode === 'mild' ? 'radio-checked' : ''}}"></view>
+    </view>
+
+    <view
+      class="option-item {{groupSetting.punishmentMode === 'dare' ? 'option-active' : ''}}"
+      bindtap="onPunishmentChange"
+      data-mode="dare"
+    >
+      <text class="option-icon">🎲</text>
+      <view class="option-content">
+        <text class="option-name">娱乐模式</text>
+        <text class="option-desc">缺勤抽取大冒险，由组员确认完成</text>
+      </view>
+      <view class="option-radio {{groupSetting.punishmentMode === 'dare' ? 'radio-checked' : ''}}"></view>
+    </view>
+
+    <view
+      class="option-item {{groupSetting.punishmentMode === 'donation' ? 'option-active' : ''}}"
+      bindtap="onPunishmentChange"
+      data-mode="donation"
+    >
+      <text class="option-icon">❤️</text>
+      <view class="option-content">
+        <text class="option-name">公益模式</text>
+        <text class="option-desc">缺勤需上传公益捐款证明</text>
+      </view>
+      <view class="option-radio {{groupSetting.punishmentMode === 'donation' ? 'radio-checked' : ''}}"></view>
+    </view>
+  </view>
+</view>
+
+<!-- 6. 大冒险任务库卡片（仅大冒险模式显示） -->
+<view class="card" wx:if="{{groupSetting.punishmentMode === 'dare'}}">
+  <view class="card-header-row">
+    <text class="card-title">大冒险任务库</text>
+    <text class="card-action" bindtap="onShowAddTask">+ 添加</text>
+  </view>
+
+  <view class="task-list">
+    <view class="task-item" wx:for="{{groupSetting.dareTasks}}" wx:key="index">
+      <view class="task-index">{{index + 1}}</view>
+      <text class="task-text">{{item}}</text>
+      <view class="task-delete" catchtap="onDeleteTask" data-index="{{index}}">
+        <text class="delete-icon">✕</text>
+      </view>
+    </view>
+    <view class="task-empty" wx:if="{{groupSetting.dareTasks.length === 0}}">
+      <text class="empty-text">暂无任务，点击上方添加</text>
+    </view>
+  </view>
+
+  <!-- 任务库操作按钮区 -->
+  <view class="task-actions">
+    <view class="task-action-btn" bindtap="onSaveTaskLibrary">
+      <text>📦 保存任务库</text>
+    </view>
+    <view class="task-action-btn task-action-secondary" bindtap="onResetDefaultTasks">
+      <text>↺ 恢复默认</text>
+    </view>
+  </view>
+
+  <text class="task-hint">
+    添加/删除任务后，点击"保存任务库"同步到云端。未保存的任务不会生效。
+  </text>
+</view>
+
+<!-- 7. 公益捐款卡片（仅公益模式显示） -->
+<view class="card" wx:if="{{groupSetting.punishmentMode === 'donation'}}">
+  <text class="card-title">单次捐款金额</text>
+
+  <view class="donation-row">
+    <input
+      class="donation-input"
+      type="digit"
+      placeholder="请输入金额"
+      value="{{groupSetting.donationAmount}}"
+      bindinput="onDonationInput"
+    />
+    <text class="donation-unit">元</text>
+  </view>
+</view>
+
+<!-- 8. 危险操作区 -->
+<view class="danger-zone">
+  <view class="danger-btn" bindtap="onDisbandGroup">
+    <text class="danger-text">解散小组</text>
+  </view>
+  <text class="danger-warning">解散后不可恢复，所有成员将被移出小组</text>
+</view>
+
+<!-- 添加任务弹窗 -->
+<view class="modal-mask" wx:if="{{showAddTask}}" catchtap="onCancelAddTask">
+  <view class="modal-content" catchtap="">
+    <text class="modal-title">添加大冒险任务</text>
+    <input
+      class="modal-input"
+      type="text"
+      placeholder="请输入任务内容"
+      value="{{newTaskText}}"
+      bindinput="onTaskInput"
+      focus="{{showAddTask}}"
+    />
+    <view class="modal-actions">
+      <view class="modal-btn modal-cancel" bindtap="onCancelAddTask">
+        <text class="modal-btn-text cancel-text">取消</text>
+      </view>
+      <view class="modal-btn modal-confirm" bindtap="onConfirmAddTask">
+        <text class="modal-btn-text confirm-text">添加</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部安全区 -->
+<view class="bottom-safe"></view>
+
+</view>

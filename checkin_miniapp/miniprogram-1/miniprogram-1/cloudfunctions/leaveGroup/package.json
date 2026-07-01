@@ -1,0 +1,8 @@
+{
+  "name": "leaveGroup",
+  "version": "1.0.0",
+  "description": "成员主动退出小组",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

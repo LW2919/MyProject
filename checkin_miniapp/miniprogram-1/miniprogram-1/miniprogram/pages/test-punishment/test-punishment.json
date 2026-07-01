@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "惩罚测试",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "wheel-modal": "/components/wheel-modal/index"
+  }
+}

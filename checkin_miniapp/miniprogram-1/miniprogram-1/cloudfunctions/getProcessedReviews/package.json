@@ -1,0 +1,8 @@
+{
+  "name": "getProcessedReviews",
+  "version": "1.0.0",
+  "description": "获取已处理的加入申请（approved/rejected）",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

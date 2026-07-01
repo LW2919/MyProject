@@ -1,0 +1,172 @@
+<!-- pages/index/index.wxml -->
+<view class="page {{showWheel ? 'no-scroll' : ''}}">
+
+<!-- 1. 顶部导航栏（TabBar 页面，移除返回按钮） -->
+<view class="nav-bar">
+  <!-- 左侧留空占位，保持标题居中 -->
+  <view class="nav-left"></view>
+  <view class="nav-center" bindtap="onSwitchGroup">
+    <text class="nav-title">{{groupInfo.name || '共振之树'}}</text>
+    <text class="nav-dropdown">▼</text>
+  </view>
+  <view class="nav-right" bindtap="goToCalendar">
+    <text class="nav-calendar">📅</text>
+  </view>
+</view>
+
+<!-- 小组树木展示 -->
+<view class="tree-card" bindtap="goToTreeGallery">
+  <image class="tree-img" src="{{treeImagePath}}" mode="aspectFit" binderror="onTreeImageError" wx:if="{{!imageLoadError}}" />
+  <text wx:if="{{imageLoadError}}" class="tree-emoji">🌳</text>
+  <view class="tree-details">
+    <view class="tree-name-row">
+      <text class="tree-name">{{treeName}}</text>
+      <text class="tree-gallery-hint">图鉴 ›</text>
+    </view>
+    <view class="energy-bar">
+      <view class="energy-fill" style="width: {{energyProgress.percent}}%"></view>
+    </view>
+    <view class="energy-text">{{energyProgress.displayText}}</view>
+  </view>
+</view>
+
+<!-- 2. 小组状态卡片 -->
+<view class="group-status-card" bindtap="onGroupCardTap">
+  <view class="group-status-header">
+    <view class="group-icon-wrap">
+      <text class="group-icon">🌳</text>
+    </view>
+    <view class="group-info">
+      <view class="group-name-row">
+        <text class="group-name">{{groupInfo.name}}</text>
+        <view class="public-tag" wx:if="{{groupInfo.isPublic}}">公开</view>
+      </view>
+      <text class="group-members">{{groupInfo.memberCount}}/{{groupInfo.maxMembers}}人</text>
+    </view>
+    <text class="group-arrow">›</text>
+  </view>
+  <view class="group-status-footer">
+    <view class="status-item">
+      <text class="status-icon">🔥</text>
+      <text class="status-text">今日打卡 {{todayCheckin.checkedCount}}/{{groupInfo.memberCount}}人</text>
+    </view>
+    <view class="status-divider"></view>
+    <view class="status-item">
+      <text class="status-icon">⏰</text>
+      <text class="status-text">{{todayCheckin.deadlineLabel}} {{todayCheckin.deadline}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 3. 共振之树展示区 -->
+<view class="tree-display-area">
+  <view class="tree-container">
+    <view class="tree-visual">
+      <image class="tree-image" src="{{treeInfo.image}}" mode="aspectFit"/>
+    </view>
+    <view class="tree-level-badge">
+      <text>🌳 Lv.{{treeInfo.level}}</text>
+    </view>
+    <view class="tree-energy-badge">
+      <text>{{treeInfo.currentEnergy}}/{{treeInfo.maxEnergy}}</text>
+    </view>
+    <text class="tree-stage-text">{{treeInfo.stage}}</text>
+    <text class="tree-info-text">Lv.{{treeInfo.level}} · {{treeInfo.currentEnergy}}/{{treeInfo.maxEnergy}} 能量</text>
+  </view>
+</view>
+
+<!-- 4. 今日打卡进度 -->
+<view class="checkin-progress-card">
+  <view class="progress-header">
+    <text class="progress-title">今日共振进度</text>
+    <text class="progress-ratio">{{todayCheckin.checkedCount}}/{{groupInfo.memberCount}}人 ({{todayCheckin.progressPercent}}%)</text>
+  </view>
+  <view class="progress-bar-wrap">
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width: {{todayCheckin.progressPercent}}%;"></view>
+    </view>
+  </view>
+  <view class="streak-info">
+    <text class="streak-icon">🔥</text>
+    <text class="streak-text">连续全勤 {{streakDays}} 天</text>
+  </view>
+</view>
+
+<!-- 5. 今日打卡按钮 -->
+<view class="checkin-button-wrap">
+  <button class="checkin-btn {{hasCheckedIn ? 'disabled' : ''}}" bindtap="onCheckIn" disabled="{{hasCheckedIn}}">
+    {{hasCheckedIn ? '✅ 今日已打卡' : '🌱 今日打卡'}}
+  </button>
+</view>
+
+<!-- 打卡弹窗 -->
+<checkin-popup
+  show="{{showPopup}}"
+  groupName="{{groupInfo.name}}"
+  habits="{{habits}}"
+  userId="{{userOpenid}}"
+  bind:close="onPopupClose"
+  bind:sync="onPopupSync"
+  bind:habitComplete="onHabitComplete"
+  bind:submit="onPopupSubmit"
+/>
+
+<!-- 6. 成员贡献榜 -->
+<view class="members-section">
+  <view class="members-header">
+    <text class="members-title">👥 共振先锋榜</text>
+    <text class="members-more" bindtap="onViewAllMembers">查看全部</text>
+  </view>
+  <view class="members-list">
+    <view class="member-item" wx:for="{{memberList}}" wx:key="id" bindtap="onMemberTap" data-id="{{item.id}}">
+      <view class="member-avatar-wrap">
+        <text class="avatar-initial">{{item.initial}}</text>
+      </view>
+      <text class="member-name">{{item.name}}</text>
+      <view class="member-streak">
+        <text class="streak-fire">🔥</text>
+        <text>{{item.streak}}天</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 小组切换弹层 -->
+<view class="picker-mask" wx:if="{{showGroupPicker}}" bindtap="onCloseGroupPicker"></view>
+<view class="group-picker {{showGroupPicker ? 'show' : ''}}">
+  <view class="picker-header">
+    <text class="picker-title">切换小组</text>
+    <text class="picker-close" bindtap="onCloseGroupPicker">✕</text>
+  </view>
+  <scroll-view scroll-y class="picker-list">
+    <view
+      class="picker-item {{item.id === groupInfo.id ? 'active' : ''}}"
+      wx:for="{{myGroups}}"
+      wx:key="id"
+      bindtap="onSelectGroup"
+      data-id="{{item.id}}"
+    >
+      <text class="picker-item-icon">{{item.icon}}</text>
+      <view class="picker-item-info">
+        <text class="picker-item-name">{{item.name}}</text>
+        <text class="picker-item-meta">{{item.memberCount}}人</text>
+      </view>
+      <text class="picker-item-check" wx:if="{{item.id === groupInfo.id}}">✓</text>
+    </view>
+  </scroll-view>
+</view>
+
+</view>
+
+<!-- 修复问题1：轮盘组件放在最外层，page view 之后，确保 fixed 定位生效 -->
+<wheel-modal
+  visible="{{showWheel}}"
+  missDate="{{wheelMissDate}}"
+  habitName="{{wheelHabitName}}"
+  habitId="{{wheelHabitId}}"
+  groupId="{{wheelGroupId}}"
+  userId="{{userOpenid}}"
+  adventureList="{{wheelAdventureList}}"
+  bind:complete="onWheelComplete"
+  bind:close="onWheelClose"
+/>

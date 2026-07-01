@@ -1,0 +1,415 @@
+/* pages/profile/profile.wxss */
+/* 设计稿基准：375px → 750rpx（1px = 2rpx） */
+
+/* ========== 页面容器 ========== */
+.page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 0 30rpx 40rpx;
+  box-sizing: border-box;
+}
+
+/* ========== 1. 用户信息区域 ========== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 0 30rpx;
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-avatar-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(99, 102, 241, 0.2);
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.profile-avatar-default {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-default-text {
+  font-size: 48rpx;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-nickname {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #f0f0ff;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.stat-chip-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.stat-chip-text {
+  font-size: 22rpx;
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.profile-edit-btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.profile-edit-btn:active {
+  transform: scale(0.92);
+  background: #e8eaed;
+}
+
+.edit-icon {
+  font-size: 32rpx;
+}
+
+/* ========== 2. 我的小组 ========== */
+.group-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.group-switch-btn {
+  font-size: 26rpx;
+  color: #6366f1;
+  padding: 8rpx 0;
+}
+
+.group-card {
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.group-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.group-card-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.status-tag {
+  display: flex;
+  align-items: center;
+  background: #e8f5e9;
+  padding: 6rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  color: #4caf50;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #4caf50;
+  margin-right: 8rpx;
+}
+
+.group-card-progress {
+  font-size: 28rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.group-card-progress-bar {
+  height: 8rpx;
+  background: #eeeeee;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 32rpx;
+}
+
+.group-card-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4caf50, #8bc34a);
+  border-radius: 4rpx;
+}
+
+.group-card-footer {
+  display: flex;
+  justify-content: center;
+}
+
+.create-group-btn {
+  padding: 16rpx 48rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  color: #666666;
+  background: #fafafa;
+}
+
+.group-card-empty {
+  font-size: 28rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 32rpx;
+}
+
+/* ========== 小组切换弹层 ========== */
+.picker-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+}
+
+.group-picker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  z-index: 201;
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.group-picker.show {
+  transform: translateY(0);
+}
+
+.picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.picker-close {
+  font-size: 36rpx;
+  color: #999999;
+  padding: 8rpx;
+}
+
+.picker-list {
+  max-height: 60vh;
+  padding: 16rpx 0 calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.picker-item.active {
+  background: #f0fdf4;
+}
+
+.picker-item-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.picker-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-item-name {
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.picker-item-meta {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 6rpx;
+}
+
+.picker-item-check {
+  font-size: 32rpx;
+  color: #22c55e;
+  font-weight: 700;
+}
+
+/* ========== 3. 成就徽章 ========== */
+.badges-section {
+  margin-top: 32rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.badges-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+
+.badge-item {
+  width: calc(50% - 12rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 36rpx 20rpx 28rpx;
+  box-sizing: border-box;
+}
+
+.badge-circle {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #e3f2fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.badge-icon {
+  font-size: 48rpx;
+}
+
+.badge-name {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+/* ========== 4. 功能菜单 ========== */
+.menu-section {
+  margin-top: 32rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.06);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon-box {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+}
+
+.menu-text {
+  font-size: 30rpx;
+  color: #1a1a1a;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: #cccccc;
+}
+
+/* ========== 5. 底部退出登录 ========== */
+.logout-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+.logout-text {
+  font-size: 30rpx;
+  color: #f44336;
+}

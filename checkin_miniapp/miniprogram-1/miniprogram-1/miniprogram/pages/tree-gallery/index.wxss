@@ -1,0 +1,310 @@
+/* pages/tree-gallery/tree-gallery.wxss */
+.container {
+  padding: 24rpx;
+  background: linear-gradient(180deg, #f5f9f3 0%, #e8f1e4 100%);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ===== 顶部卡片 ===== */
+.header-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(45, 90, 63, 0.08);
+  margin-bottom: 32rpx;
+}
+
+.header-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.title-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2d5a3f;
+}
+
+.refresh-btn {
+  font-size: 36rpx;
+}
+
+/* 当前树木展示 */
+.current-tree {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.tree-display {
+  width: 200rpx;
+  height: 200rpx;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #a8d5a2 0%, #78b57c 100%);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tree-image {
+  width: 180rpx;
+  height: 180rpx;
+}
+
+.tree-fallback {
+  width: 180rpx;
+  height: 180rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fallback-emoji {
+  font-size: 120rpx;
+}
+
+.tree-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tree-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2d5a3f;
+  margin-bottom: 16rpx;
+}
+
+/* 能量进度条 */
+.energy-section {
+  margin-bottom: 16rpx;
+}
+
+.energy-label {
+  font-size: 22rpx;
+  color: #888;
+  margin-bottom: 8rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 16rpx;
+  background: #e8f1e4;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #78b57c 0%, #2d5a3f 100%);
+  border-radius: 8rpx;
+  transition: width 0.3s ease;
+}
+
+.energy-value {
+  font-size: 24rpx;
+  color: #2d5a3f;
+  text-align: right;
+  margin-top: 6rpx;
+  font-weight: 600;
+}
+
+/* 统计信息 */
+.stats-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  background: #f5f9f3;
+  border-radius: 12rpx;
+  padding: 12rpx 8rpx;
+}
+
+.stat-value {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2d5a3f;
+}
+
+.stat-label {
+  font-size: 18rpx;
+  color: #888;
+  margin-top: 4rpx;
+}
+
+/* ===== 树种列表 ===== */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 32rpx 0 20rpx;
+  padding: 0 8rpx;
+}
+
+.section-title text:first-child {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2d5a3f;
+}
+
+.hint-text {
+  font-size: 22rpx;
+  color: #888;
+}
+
+.species-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.species-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(45, 90, 63, 0.08);
+  position: relative;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.species-card.current {
+  border-color: #2d5a3f;
+  background: #f5f9f3;
+}
+
+.species-card.locked {
+  opacity: 0.75;
+}
+
+.species-card.unlocked {
+  border-color: #a8d5a2;
+}
+
+.current-badge {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  background: #2d5a3f;
+  color: white;
+  font-size: 18rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  z-index: 2;
+}
+
+/* 树种图片 */
+.species-image-wrap {
+  width: 100%;
+  height: 180rpx;
+  background: linear-gradient(135deg, #d4e9ce 0%, #a8d5a2 100%);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+}
+
+.species-image {
+  width: 150rpx;
+  height: 150rpx;
+}
+
+.species-emoji {
+  font-size: 100rpx;
+}
+
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2rpx);
+}
+
+.lock-icon {
+  font-size: 60rpx;
+}
+
+/* 树种信息 */
+.species-info {
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+
+.species-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2d5a3f;
+  margin-bottom: 6rpx;
+}
+
+.species-condition {
+  font-size: 20rpx;
+  color: #888;
+}
+
+/* 底部状态/操作 */
+.species-footer {
+  text-align: center;
+}
+
+.status-text {
+  font-size: 22rpx;
+  color: #2d5a3f;
+  font-weight: 600;
+}
+
+.progress-text {
+  font-size: 20rpx;
+  color: #b3530b;
+}
+
+.switch-btn {
+  background: #2d5a3f !important;
+  color: white !important;
+  font-size: 22rpx !important;
+  padding: 8rpx 20rpx !important;
+  border-radius: 20rpx !important;
+  line-height: 1.4 !important;
+}
+
+.switch-btn::after {
+  border: none !important;
+}
+
+/* ===== 提示卡片 ===== */
+.tip-card {
+  margin-top: 32rpx;
+  background: white;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(45, 90, 63, 0.08);
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2d5a3f;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.tip-line {
+  font-size: 22rpx;
+  color: #666;
+  line-height: 1.8;
+}

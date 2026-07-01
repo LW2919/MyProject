@@ -1,0 +1,232 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">←</view>
+    <text class="nav-title">审核</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- Tab 切换：三个 Tab -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{currentTab === 'checkin' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="checkin"
+    >
+      <text>打卡审核</text>
+      <view class="tab-badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</view>
+    </view>
+    <view
+      class="tab-item {{currentTab === 'punish' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="punish"
+      wx:if="{{isLeader}}"
+    >
+      <text>惩罚审核</text>
+      <view class="tab-badge" wx:if="{{punishPendingCount > 0}}">{{punishPendingCount}}</view>
+    </view>
+    <view
+      class="tab-item {{currentTab === 'done' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="done"
+    >
+      <text>已审核</text>
+    </view>
+  </view>
+
+  <!-- ==================== Tab1：打卡审核 ==================== -->
+  <block wx:if="{{currentTab === 'checkin'}}">
+
+    <!-- 审核规则说明 -->
+    <view class="rule-bar" wx:if="{{pendingCount > 0}}">
+      <text>📋 当前有 {{pendingCount}} 项待审核，审核通过后小组获得能量</text>
+    </view>
+
+    <!-- 组长专属：加入申请 -->
+    <block wx:if="{{isLeader}}">
+      <view class="section-header">
+        <text class="section-icon">👑</text>
+        <text class="section-title">加入申请</text>
+        <text class="leader-tag">组长专属</text>
+      </view>
+
+      <block wx:for="{{joinApplications}}" wx:key="id">
+        <view class="card">
+          <view class="card-header">
+            <view class="user-meta">
+              <text class="user-name">👤 {{item.applicant.nickname}}</text>
+              <text class="time">🕐 {{item.applicant.applyTime}}</text>
+            </view>
+          </view>
+          <view class="card-content">
+            <text class="content-text">💬 申请感言：{{item.applicant.message}}</text>
+          </view>
+          <view class="button-group">
+            <button class="btn-pass" bindtap="onApprove" data-id="{{item.id}}" data-type="join" data-group-id="{{item.groupId}}" data-applicant-openid="{{item.applicantOpenid}}">通过</button>
+            <button class="btn-reject" bindtap="onReject" data-id="{{item.id}}" data-type="join" data-group-id="{{item.groupId}}" data-applicant-openid="{{item.applicantOpenid}}">拒绝</button>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 打卡审核（组长与监督员均可见） -->
+    <view class="section-header" wx:if="{{pendingList.length > 0}}">
+      <text class="section-icon">📷</text>
+      <text class="section-title">打卡审核</text>
+    </view>
+
+    <block wx:for="{{pendingList}}" wx:key="id">
+      <view class="card">
+        <view class="card-header">
+          <view class="user-meta">
+            <text class="user-name">👤 {{item.checkin.nickname}}</text>
+            <text class="time">🕐 {{item.checkin.checkinTime}}</text>
+          </view>
+        </view>
+        <view class="card-content">
+          <text class="content-text" wx:if="{{item.checkin.checkinType === 'text'}}">📝 {{item.checkin.habitName}} 文字审核</text>
+          <text class="content-text" wx:else>📷 {{item.checkin.habitName}} 打卡审核</text>
+          <text class="content-text text-checkin-content" wx:if="{{item.checkin.checkinType === 'text'}}">{{item.checkin.textContent}}</text>
+          <view class="image-section" wx:if="{{item.checkin.checkinType !== 'text' && item.checkin.imageUrl}}" bindtap="previewImage" data-url="{{item.checkin.imageUrl}}">
+            <image class="checkin-image" src="{{item.checkin.imageUrl}}" mode="aspectFill"/>
+            <text class="image-hint">点击预览</text>
+          </view>
+        </view>
+        <view class="button-group">
+          <button class="btn-pass" bindtap="onApprove" data-id="{{item.id}}" data-type="checkin">通过</button>
+          <button class="btn-reject" bindtap="onReject" data-id="{{item.id}}" data-type="checkin">不通过</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{pendingList.length === 0 && (isLeader ? joinApplications.length === 0 : true)}}">
+      <text class="empty-icon">✅</text>
+      <text class="empty-text">太棒了！当前没有需要审核的内容</text>
+    </view>
+  </block>
+
+  <!-- ==================== Tab2：惩罚审核（仅组长可见） ==================== -->
+  <block wx:if="{{currentTab === 'punish'}}">
+
+    <view class="rule-bar" wx:if="{{punishmentsToReview.length > 0}}">
+      <text>⚠️ 当前有 {{punishmentsToReview.length}} 项惩罚待审核</text>
+    </view>
+
+    <block wx:for="{{punishmentsToReview}}" wx:key="punishmentId">
+      <view class="card">
+        <view class="card-header">
+          <view class="user-meta">
+            <text class="user-name">👤 {{item.submitterName}}</text>
+            <text class="time">🕐 {{item.submitTime}}</text>
+          </view>
+        </view>
+        <view class="card-content">
+          <text class="content-text punish-text">⚠️ 惩罚：{{item.dareContent}}</text>
+          <view class="image-section" wx:if="{{item.proofImages.length > 0}}" bindtap="previewImage" data-url="{{item.proofImages[0]}}">
+            <image class="checkin-image" src="{{item.proofImages[0]}}" mode="aspectFill"/>
+            <text class="image-hint">📷 完成证明（点击预览）</text>
+          </view>
+          <text class="content-text" wx:if="{{item.proofText}}">📝 说明：{{item.proofText}}</text>
+        </view>
+        <view class="button-group">
+          <button class="btn-pass" bindtap="onApprove" data-id="{{item.punishmentId}}" data-type="punishment" data-group-id="{{item.groupId}}">通过</button>
+          <button class="btn-reject" bindtap="onReject" data-id="{{item.punishmentId}}" data-type="punishment" data-group-id="{{item.groupId}}">不通过</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{punishmentsToReview.length === 0}}">
+      <text class="empty-icon">✅</text>
+      <text class="empty-text">太棒了！当前没有需要审核的惩罚</text>
+    </view>
+  </block>
+
+  <!-- ==================== Tab3：已审核 ==================== -->
+  <block wx:if="{{currentTab === 'done'}}">
+
+    <!-- 已处理的加入申请（组长视角） -->
+    <block wx:if="{{isLeader && processedApplications.length > 0}}">
+      <view class="section-header" style="margin-top: 24rpx;">
+        <text class="section-icon">👑</text>
+        <text class="section-title">已处理的加入申请</text>
+      </view>
+      <block wx:for="{{processedApplications}}" wx:key="id">
+        <view class="card">
+          <view class="card-header">
+            <view class="user-meta">
+              <text class="user-name">👤 {{item.applicantName || '新用户'}}</text>
+              <text class="time">🕐 {{item.applyTime}}</text>
+            </view>
+            <view class="result-badge {{item.result === '通过' ? 'badge-pass' : 'badge-reject'}}">
+              <text>{{item.result}}</text>
+            </view>
+          </view>
+          <view class="card-content">
+            <text class="content-text" wx:if="{{item.groupName}}">🏠 小组：{{item.groupName}}</text>
+            <text class="content-text">⏱ 处理时间：{{item.reviewTime}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 已审核的打卡记录 -->
+    <block wx:if="{{myReviewHistory.length > 0}}">
+      <view class="section-header" style="margin-top: 24rpx;">
+        <text class="section-icon">📷</text>
+        <text class="section-title">已审核的打卡记录</text>
+      </view>
+      <block wx:for="{{myReviewHistory}}" wx:key="id">
+        <view class="card">
+          <view class="card-header">
+            <view class="user-meta">
+              <text class="user-name">👤 {{item.targetNickname}}</text>
+              <text class="time">🕐 {{item.reviewTime}}</text>
+            </view>
+            <view class="result-badge {{item.result === '通过' ? 'badge-pass' : 'badge-reject'}}">
+              <text>{{item.result}}</text>
+            </view>
+          </view>
+          <view class="card-content">
+            <text class="content-text">{{item.reviewType === 'punish' ? '⚠️' : '📷'}} {{item.habitName}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{processedApplications.length === 0 && myReviewHistory.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无审核记录</text>
+    </view>
+  </block>
+</view>
+
+<!-- 图片预览弹窗 -->
+<view class="preview-mask" wx:if="{{previewVisible}}" bindtap="closePreview">
+  <image class="preview-image" src="{{previewUrl}}" mode="aspectFit" bindtap="closePreview"/>
+</view>
+
+<!-- 不通过理由弹窗 -->
+<view class="modal-mask" wx:if="{{showRejectModal}}" bindtap="closeRejectModal"></view>
+<view class="reject-modal {{showRejectModal ? 'show' : ''}}">
+  <view class="modal-header">
+    <text class="modal-title">不通过理由</text>
+    <text class="modal-close" bindtap="closeRejectModal">✕</text>
+  </view>
+  <view class="modal-body">
+    <textarea
+      class="reject-textarea"
+      placeholder="请填写不通过的理由，帮助对方改进..."
+      value="{{rejectReason}}"
+      bindinput="onRejectReasonInput"
+      maxlength="200"
+    />
+    <text class="reject-count">{{rejectReason.length}}/200</text>
+  </view>
+  <view class="modal-footer">
+    <button class="modal-btn cancel" bindtap="closeRejectModal">取消</button>
+    <button class="modal-btn confirm" bindtap="confirmReject">确认不通过</button>
+  </view>
+</view>

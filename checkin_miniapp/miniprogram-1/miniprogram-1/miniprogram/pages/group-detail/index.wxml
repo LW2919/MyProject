@@ -1,0 +1,148 @@
+<!-- pages/group-detail/group-detail.wxml -->
+<!-- 小组详情页 -->
+
+<view class="page">
+
+<!-- 1. 顶部自定义导航栏 -->
+<view class="nav-bar">
+  <view class="nav-left" bindtap="onBack">
+    <text class="nav-arrow">←</text>
+  </view>
+  <view class="nav-center">
+    <text class="nav-title">{{groupInfo.name}}</text>
+  </view>
+  <view class="nav-right" bindtap="onMore" wx:if="{{isLeader}}">
+    <text class="nav-more">⋮</text>
+  </view>
+</view>
+
+<!-- 2. 小组信息卡片 -->
+<view class="group-card">
+  <!-- 第一行：小组名 + 树形态 -->
+  <view class="card-row card-row-main">
+    <view class="group-icon-wrap">
+      <image class="group-tree-image" src="{{groupInfo.treeImage}}" mode="aspectFit"/>
+    </view>
+    <view class="group-main-info">
+      <text class="group-name">{{groupInfo.name}}</text>
+      <view class="tree-status-tag">
+        <text class="tree-status-text">{{groupInfo.treeName || ''}} · {{groupInfo.treeStatus}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 树木能量进度 -->
+  <view class="card-row card-row-energy">
+    <view class="energy-info">
+      <text class="energy-icon">⚡</text>
+      <text class="energy-text">能量 {{groupInfo.totalEnergy || 0}}/2400</text>
+      <view class="energy-bar-mini">
+        <view class="energy-progress-mini" style="width: {{groupInfo.energyPercent || 0}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第二行：人数 + 公开/私密 + 成立天数 -->
+  <view class="card-row card-row-meta">
+    <view class="meta-item">
+      <text class="meta-icon">👥</text>
+      <text class="meta-text">{{groupInfo.memberCount}}/{{groupInfo.maxMembers || 8}}人</text>
+    </view>
+    <view class="meta-divider"></view>
+    <view class="meta-item">
+      <text class="meta-icon">{{groupInfo.joinType === '公开' ? '🔓' : '🔒'}}</text>
+      <text class="meta-text">{{groupInfo.joinType || '公开'}}</text>
+    </view>
+    <view class="meta-divider"></view>
+    <view class="meta-item">
+      <text class="meta-icon">📅</text>
+      <text class="meta-text">成立{{groupInfo.days}}天</text>
+    </view>
+  </view>
+
+  <!-- 第三行：惩罚模式 -->
+  <view class="card-row card-row-punishment">
+    <text class="punishment-label">{{groupInfo.punishment}}</text>
+  </view>
+
+  <!-- 第四行：枯萎阈值 -->
+  <view class="card-row card-row-wither">
+    <text class="wither-icon">⚠️</text>
+    <text class="wither-text">枯萎阈值：打卡率低于{{groupInfo.witherThreshold}}%</text>
+  </view>
+</view>
+
+<!-- 3. 成员列表区域 -->
+<view class="section">
+  <view class="section-header">
+    <text class="section-title">👥 小组成员（{{groupInfo.memberCount}}人）</text>
+    <text class="section-link" bindtap="onViewAllMembers">查看全部 ›</text>
+  </view>
+
+  <!-- 横向滚动成员列表 -->
+  <scroll-view class="members-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="members-scroll-inner">
+      <view class="member-card" wx:for="{{memberList}}" wx:key="id" bindtap="onMemberTap" data-id="{{item.id}}">
+        <!-- 头像 -->
+        <view class="member-avatar {{item.role === '组长' ? 'avatar-leader' : item.role === '考察期' ? 'avatar-trial' : ''}}">
+          <text class="avatar-text">{{item.avatar}}</text>
+        </view>
+        <!-- 昵称 -->
+        <text class="member-name">{{item.nickname}}</text>
+        <!-- 连续天数 -->
+        <view class="member-streak">
+          <text class="streak-fire">🔥</text>
+          <text class="streak-num">{{item.streak}}</text>
+        </view>
+        <!-- 角色标签 -->
+        <view class="role-tag" wx:if="{{item.role === '组长'}}">
+          <text class="role-tag-text leader-tag">👑 组长</text>
+        </view>
+        <view class="role-tag" wx:elif="{{item.role === '考察期'}}">
+          <text class="role-tag-text trial-tag">🔴 考察期</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 4. 小组规则区域 -->
+<view class="section">
+  <view class="section-header" bindtap="onToggleRules">
+    <text class="section-title">📋 小组规则</text>
+    <text class="section-toggle">{{rulesExpanded ? '收起 ▲' : '展开 ▼'}}</text>
+  </view>
+
+  <!-- 规则列表 -->
+  <view class="rules-list" wx:if="{{rulesExpanded}}">
+    <view class="rule-item" wx:for="{{rules}}" wx:key="index" wx:for-item="rule" wx:for-index="idx">
+      <view class="rule-index">{{idx + 1}}</view>
+      <text class="rule-text">{{rule}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 5. 底部按钮（组长视角） -->
+<view class="bottom-actions" wx:if="{{isLeader}}">
+  <view class="action-btn btn-manage" bindtap="onManageGroup">
+    <text class="action-text">⚙️ 小组管理</text>
+  </view>
+  <view class="action-btn btn-review {{hasPendingReview ? 'btn-review-dot' : ''}}" bindtap="onReviewApply">
+    <text class="action-text">📝 待审核申请</text>
+    <view class="review-badge" wx:if="{{hasPendingReview}}">
+      <text class="badge-num">{{pendingCount}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 5. 底部按钮（非组长：退出小组） -->
+<view class="bottom-actions bottom-actions-leave" wx:if="{{!isLeader}}">
+  <view class="action-btn btn-leave" bindtap="onLeaveGroup">
+    <text class="action-text">退出小组</text>
+  </view>
+</view>
+
+<!-- 组长底部间距（保证视觉对齐） -->
+<view class="bottom-spacer" wx:else></view>
+
+</view>

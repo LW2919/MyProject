@@ -1,0 +1,586 @@
+/* pages/create-group/create-group.wxss */
+/* 创建小组页样式（组长专用） */
+
+/* ========== 页面容器 ========== */
+page {
+  background-color: #f5f7fa;
+}
+
+.container {
+  padding: 12px 16px;
+}
+
+/* ==================== 顶部导航栏 ==================== */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  margin-bottom: 12px;
+}
+
+.nav-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-back-icon {
+  font-size: 20px;
+  color: #333;
+}
+
+.nav-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.nav-create {
+  padding: 6px 16px;
+  border-radius: 16px;
+  background-color: #e0e0e0;
+  color: #999;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-create.active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+}
+
+/* ==================== 卡片样式 ==================== */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.section-icon {
+  margin-right: 6px;
+  font-size: 18px;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 16px;
+  display: block;
+  margin-top: -10px;
+}
+
+/* ==================== 头像区域 ==================== */
+.avatar-section {
+  display: flex;
+  justify-content: center;
+}
+
+.group-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #ddd;
+}
+
+.avatar-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.avatar-text {
+  font-size: 11px;
+  color: #999;
+}
+
+/* ==================== 表单样式 ==================== */
+.form-item {
+  margin-bottom: 16px;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 100px;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.input-count {
+  text-align: right;
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+  display: block;
+}
+
+/* 分隔线 */
+.divider {
+  height: 1px;
+  background-color: #f0f0f0;
+  margin: 16px 0;
+}
+
+/* 带单位的输入框 */
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  padding-right: 14px;
+}
+
+.unit-input {
+  flex: 1;
+  background-color: transparent;
+}
+
+.unit-text {
+  font-size: 15px;
+  color: #666;
+  margin-left: 4px;
+}
+
+/* 公益捐款金额（卡片内） */
+.donation-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* ==================== 单选按钮样式 ==================== */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.radio-item:first-child {
+  padding-top: 0;
+}
+
+.radio-item:last-child {
+  padding-bottom: 0;
+}
+
+.radio-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  margin-right: 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.radio-dot.active {
+  border-color: #9333ea;
+  background-color: #9333ea;
+}
+
+.radio-dot.active::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.radio-content {
+  flex: 1;
+}
+
+.radio-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.radio-desc {
+  font-size: 13px;
+  color: #999;
+}
+
+/* ==================== 习惯列表 ==================== */
+.habit-list {
+  margin-bottom: 12px;
+}
+
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.habit-item:last-child {
+  margin-bottom: 0;
+}
+
+.habit-main {
+  flex: 1;
+}
+
+.habit-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.habit-requirement {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.habit-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.habit-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: #fff;
+}
+
+.time-tag {
+  color: #f59e0b;
+}
+
+.photo-tag {
+  color: #8b5cf6;
+}
+
+.text-tag {
+  color: #3b82f6;
+}
+
+.amount-tag {
+  color: #3b82f6;
+}
+
+.timer-tag {
+  color: #a855f7;
+}
+
+.habit-delete {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+}
+
+.delete-icon {
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+/* 添加习惯按钮 */
+.add-habit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+  gap: 6px;
+}
+
+.add-icon {
+  font-size: 20px;
+  color: #999;
+  font-weight: 300;
+}
+
+.add-text {
+  font-size: 14px;
+  color: #999;
+}
+
+/* ==================== 底部创建按钮 ==================== */
+.bottom-placeholder {
+  height: 100px;
+}
+
+/* 底部按钮 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, white 80%, transparent);
+  padding: 12px 16px 20px;
+  z-index: 10;
+}
+
+.create-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 24px;
+  background: #d1d5db;
+  color: #9ca3af;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.create-btn::after {
+  border: none;
+}
+
+.create-btn.active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+
+.create-btn-text {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* 底部占位 */
+.bottom-placeholder {
+  height: 80px;
+}
+
+/* ==================== 弹窗 ==================== */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+}
+
+.habit-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 20px;
+  z-index: 201;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.habit-modal.show {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 20px;
+  color: #999;
+  padding: 4px;
+}
+
+.modal-body {
+  margin-bottom: 20px;
+}
+
+.modal-form-item {
+  margin-bottom: 16px;
+}
+
+.modal-label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.modal-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+
+.modal-textarea {
+  width: 100%;
+  min-height: 96px;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.modal-input {
+  width: 100%;
+  height: 48px;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+/* 类型选择器 */
+.type-selector {
+  display: flex;
+  gap: 10px;
+}
+
+.type-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  background-color: #f5f7fa;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.type-option.selected {
+  border-color: #22c55e;
+  background-color: #f0fdf4;
+}
+
+.type-icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.type-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 2px;
+}
+
+.type-desc {
+  font-size: 11px;
+  color: #999;
+}
+
+/* 弹窗按钮 */
+.modal-footer {
+  padding-bottom: 12px;
+}
+
+.modal-btn {
+  width: 100%;
+  height: 48px;
+  line-height: 48px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.modal-btn.confirm {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+}

@@ -1,0 +1,320 @@
+/* pages/members/members.wxss */
+/* 成员列表页样式 */
+
+/* ========== 页面容器 ========== */
+.page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 40rpx;
+}
+
+/* ========== 顶部导航栏 ========== */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  padding-top: calc(20rpx + env(safe-area-inset-top));
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.nav-left {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-arrow {
+  font-size: 36rpx;
+  color: #333333;
+  font-weight: 600;
+}
+
+.nav-center {
+  flex: 1;
+  text-align: center;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.nav-right {
+  width: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.nav-count {
+  font-size: 28rpx;
+  color: #8c8c9a;
+  font-weight: 500;
+}
+
+/* ========== 统计卡片 ========== */
+.stats-card {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 32rpx;
+  padding: 28rpx 0;
+  background: #ffffff;
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #8c8c9a;
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: #e5e7eb;
+}
+
+/* ========== 搜索栏 ========== */
+.search-bar {
+  margin: 0 32rpx 16rpx;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 0 24rpx;
+  height: 80rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+  color: #1a1a2e;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.clear-icon {
+  font-size: 20rpx;
+  color: #8c8c9a;
+}
+
+/* ========== 筛选标签 ========== */
+.filter-bar {
+  display: flex;
+  gap: 16rpx;
+  margin: 0 32rpx 24rpx;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 28rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  border: 2rpx solid #e5e7eb;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.filter-tag:active {
+  transform: scale(0.96);
+}
+
+.filter-active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-color: transparent;
+}
+
+.filter-text {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.filter-active .filter-text {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ========== 成员列表 ========== */
+.member-list {
+  margin: 0 32rpx;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+}
+
+.member-item:active {
+  transform: scale(0.98);
+  background: #f9fafb;
+}
+
+/* 头像 */
+.member-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.avatar-leader {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 4rpx 12rpx rgba(245, 158, 11, 0.3);
+}
+
+.avatar-trial {
+  background: linear-gradient(135deg, #9ca3af, #6b7280);
+}
+
+.avatar-text {
+  font-size: 34rpx;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* 信息区 */
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.member-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* 角色标签 */
+.role-tag {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.role-tag-text {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 24rpx;
+}
+
+.leader-tag {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.trial-tag {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+/* 连续打卡 */
+.info-bottom {
+  display: flex;
+  align-items: center;
+}
+
+.streak-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.streak-text {
+  font-size: 24rpx;
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+/* 右箭头 */
+.member-arrow {
+  font-size: 36rpx;
+  color: #d1d5db;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+/* ========== 空状态 ========== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* ========== 底部安全区 ========== */
+.bottom-safe {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}

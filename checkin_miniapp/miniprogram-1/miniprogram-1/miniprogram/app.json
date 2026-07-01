@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/my/index",
+    "pages/preview/index",
+    "pages/discover/index",
+    "pages/messages/index",
+    "pages/group-detail/index",
+    "pages/group-setting/index",
+    "pages/members/index",
+    "pages/create-group/index",
+    "pages/review/index",
+    "pages/checkin-calendar/index",
+    "pages/edit-profile/index",
+    "pages/punish-list/index",
+    "pages/tree-gallery/index",
+    "pages/test-punishment/test-punishment"
+  ],
+  "window": {
+    "navigationBarTitleText": "习惯共振器",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "共振树",
+        "iconPath": "images/tabbar/tree.png",
+        "selectedIconPath": "images/tabbar/tree-active.png"
+      },
+      {
+        "pagePath": "pages/discover/index",
+        "text": "发现",
+        "iconPath": "images/tabbar/discover.png",
+        "selectedIconPath": "images/tabbar/discover-active.png"
+      },
+      {
+        "pagePath": "pages/messages/index",
+        "text": "消息",
+        "iconPath": "images/tabbar/message.png",
+        "selectedIconPath": "images/tabbar/message-active.png"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "我的",
+        "iconPath": "images/tabbar/my.png",
+        "selectedIconPath": "images/tabbar/my-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
